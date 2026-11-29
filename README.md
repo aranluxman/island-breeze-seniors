@@ -37,10 +37,11 @@ CLI alternative: `npx wrangler pages deploy public --project-name island-breeze-
 
 ## Each month: the program calendar
 
-1. Put the new flyer in `public/calendar/` (for example `december-2026.pdf`).
-2. In `content/site-content.json`, under `calendar.months`, add a month (copy November's): `id` (`2026-12`), `title`, `pdf`, and one line per program day under `events`: `date`, `kind`, `start` and `end` in 24-hour time. Add `"venue": "milliken"` (or a new venue under `calendar.venues`) only when an event isn't in the Amenity Room. Days without a line show as "No program".
+1. Put the new flyer in `public/calendar/` (for example `january-2027.pdf`).
+2. In `content/site-content.json`, under `calendar.months`, replace the month (or add one): `id` (`2027-01`), `title`, `pdf`, and one line per program day under `events`: `date`, `kind`, `start` and `end` in 24-hour time. Add `"venue": "milliken"` (or a new venue under `calendar.venues`) only when an event isn't in the Amenity Room. Days without a line show as "No program".
 3. New kind of event? Add it under `calendar.kinds` with a name, an icon id (`a-...` in the sprite in `index.html`), an accent (`palm`, `ocean`, `sunset`, `pink`) and a one-line description.
-4. Run `node scripts/render-content.mjs`.
+4. A poster as well? Save it as `public/img/<base>-800.{webp,jpg}` and `<base>-<width>.{webp,jpg}` and set `flyer` (base, w, h, alt). Holiday closure? Set `closed` (from, to, label, returns). The Monday rule (no program on statutory holidays) is `calendar.mondayRule`.
+5. Run `node scripts/render-content.mjs`.
 
 That rebuilds the month grid and phone list, the "Every Monday…" cards, the hero's "Times", the "When are the programs?" FAQ answer, the Event structured data for Google, and `public/data/calendar.json`, which the chat assistant reads live to answer questions like "what's on Tuesday?". The page shows the first month that hasn't ended yet. On the live page, `main.js` marks today and past days (Toronto time), shows the next program with **Add to my calendar** (.ics) and **Directions**, folds away past weeks on phones, and prints just the calendar on one landscape page.
 
@@ -55,6 +56,13 @@ node scripts/render-content.mjs
 ```
 
 This rewrites the marked blocks (`<!-- @content:NAME -->`) in `public/index.html`. It has no dependencies and the output is committed, so Cloudflare Pages still needs no build step. Only add facts that have a source or come from the owner. `docs/content-checklist.md` tracks what's verified and what's still open.
+
+### Partner logos
+
+The grid in "Our story so far" comes from `partners` in the content file. To add one (GHSI is still to come):
+
+1. `npm i --no-save sharp`, then `node scripts/optimize-logos.mjs "GHSI Logo.png" ghsi`
+2. Add `{ "name": "...", "base": "ghsi", "w": ..., "h": ... }` (the script prints the size) and run `node scripts/render-content.mjs`.
 
 ## Contact form (FormSubmit)
 

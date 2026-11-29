@@ -10,7 +10,10 @@ Last reviewed: 6 November 2026. Everything on the site should trace to a source 
 | Mission statement ("Supporting seniors' well-being through advocacy and resources.") and tagline | Owner, Oct 2026 (replaces the earlier Facebook "About" mission) |
 | Phone 416-319-7763, email islandbreezeseniors@gmail.com | Island Breeze Facebook contact info |
 | Charmaine is the founder and the contact for program information (416-319-7763) | Owner via site builder (Nov 2026); November 2026 calendar flyer ("Contact Charmaine for information") |
-| November 2026 programs: Exercise Class Mondays 2–3 p.m., Chair Yoga Tuesdays 1–2 p.m., Pancake Breakfast (Nov 4), Price Is Right Game (Nov 11), Seniors Circle at Milliken Church, 3 Clayton Dr. (Nov 18), Bingo (Nov 25); programs in the Amenity Room, Hagerman Corners Community Homes | November 2026 Program Calendar flyer supplied by Island Breeze (`public/calendar/november-2026.pdf`) |
+| November 2026 programs: Exercise Class Mondays 2–3 p.m., Chair Yoga Tuesdays 1–2 p.m., Pancake Breakfast (Nov 4), Price Is Right Game (Nov 11), Seniors Circle at Milliken Church, 3 Clayton Dr. (Nov 18), Bingo (Nov 25); programs in the Amenity Room, Hagerman Corners Community Homes | November 2026 Program Calendar flyer supplied by Island Breeze (replaced on the site by December, in git history) |
+| December 2026 programs, Christmas lunch price and address, closure December 17 to 31, return January 4, 2027 | December 2026 Program Calendar (`public/calendar/december-2026.pdf`) and flyer (`public/img/flyer-december-2026-*`) supplied by Island Breeze Seniors |
+| Programs every Monday except statutory holidays | Charmaine, via site builder (Nov 2026) |
+| Community partner and sponsor logos | Supplied by the owner (Nov 2026). GHSI logo still to come |
 | Carefirst lists Island Breeze under "Social Care and Community Support Services — Since 2022" | Carefirst slides in the EYRND OHT Town Hall deck (30 Jan 2025) and HSPN webinar deck (22 Jul 2025) |
 | 2026 "Cultural Arts for Holistic Healing of Mind, Body and Spirit" series, funded by United Way Greater Toronto via South Markham Community Action Grants; Drumming for Wellness (Jan 2026), Healing Grief Through Poetry (Feb 2026); closing luncheon and fashion show (Jul 2026) | Island Breeze Facebook/Instagram posts |
 | Laughter Yoga workshop | Instagram (May 2026 recap of the workshop series) |
@@ -33,7 +36,7 @@ Source links were removed from the hero, the 2026 project and the milestones at 
 ## Corrected from the previous site
 - **"Listed among community partners of the EYRND Ontario Health Team" — removed.** In the Jan 2025 OHT deck, Island Breeze appears on a **Carefirst** slide listing Carefirst's partners. The OHT itself is also listed there as a Carefirst partner. The site now names Carefirst as the collaborator.
 - **Unit 314 removed from visitor information and structured data.** It is the registered office in the corporate record, and two directors list it as their own address, so it may be a private residence. The site asks visitors to call for where to meet.
-- **"Every Monday" removed.** The most recent source is from 2025, so there's no current confirmation.
+- **"Every Monday" removed (restored Nov 2026: confirmed by the owner, except statutory holidays).** The most recent source is from 2025, so there's no current confirmation.
 - **Markham Museum** is now under "Places we've visited", not partners.
 - **The Black Health Initiative card was removed** (see below).
 

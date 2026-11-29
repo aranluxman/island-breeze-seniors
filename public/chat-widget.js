@@ -3,7 +3,7 @@
   var C = {
     FUNCTION_URL: "https://zciulgqkqusjxomyapcz.supabase.co/functions/v1/ib-chat",
     ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpjaXVsZ3FrcXVzanhvbXlhcGN6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg5MDc5ODgsImV4cCI6MjA5NDQ4Mzk4OH0.bTD_xfUpDTu_LG8uSuj2bhV7l1VnxNR5WwPOFyrG2a8",
-    TITLE: "Island Breeze",
+    TITLE: "Island Breeze Seniors",
     SUBTITLE: "Ask us anything",
     LAUNCH_LABEL: "Ask a question",
     GREETING: "Hello! I can help with what's on this week, where we meet, how to join, or donating. What would you like to know?",
@@ -267,7 +267,7 @@
       var action = formEl && formEl.getAttribute("action");
       if (!action || action.indexOf("formsubmit.co/") < 0) return;
       var body = {
-        _subject: "Island Breeze website: chatbot call-back request",
+        _subject: "Island Breeze Seniors website: chatbot call-back request",
         _template: "table",
         _captcha: "false",
         name: lead.name || "(not given)",

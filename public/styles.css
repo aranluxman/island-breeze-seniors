@@ -293,6 +293,17 @@ main:focus { outline: none; }
   .section-story .milestone::before { left: calc(11rem - 7px); }
 }
 
+/* ---------- Community partners: equal white tiles, so mismatched logos sit together ---------- */
+.partners { width: min(1160px, 100% - 2 * var(--s-4)); margin: var(--s-8) auto 0; padding-top: var(--s-7); border-top: 1px solid rgba(255, 255, 255, .22); scroll-margin-top: var(--header-h); }
+.partners-head h3 { margin-bottom: var(--s-2); font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.1rem); }
+.partners-head .intro { margin-bottom: var(--s-5); }
+.partner-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s-4); margin: 0; padding: 0; list-style: none; }
+.partner { display: grid; place-items: center; height: 150px; padding: var(--s-4); border-radius: var(--radius-sm); background: #fff; }
+.partner picture { display: grid; place-items: center; width: 100%; height: 100%; min-height: 0; }
+.partner img { max-width: 100%; max-height: 118px; width: auto; height: auto; object-fit: contain; }
+@media (max-width: 1000px) { .partner-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .partner-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); } .partner { height: 124px; padding: var(--s-3); } .partner img { max-height: 98px; } }
+
 /* ---------- Supporters: three ruled columns ---------- */
 .supporter-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-7); }
 .supporter-col h3 { padding-bottom: var(--s-3); border-bottom: 3px solid var(--ocean-500); }
@@ -741,7 +752,24 @@ a.contact-row:hover .contact-value { color: var(--accent); text-decoration: unde
 .cl-item.is-today .cl-wd::after { content: ", today"; }
 .cl-item.is-past { background: #f6f6f4; border-left-color: #9aa3aa; }
 .cl-item.is-past .cl-date { background: #ebecea; color: #59646c; }
-.cal-foot { margin: 0; padding: var(--s-4) var(--s-6); border-top: 1px solid var(--line); background: #fffcf8; font-size: 1.0625rem; color: var(--muted); }
+.cal-foot { margin: 0; padding: var(--s-4) var(--s-6); border-top: 1px solid var(--line); background: #fffcf8; font-size: 1.1875rem; color: var(--ink); }
+.cal-closed { display: flex; align-items: flex-start; gap: var(--s-3); margin: 0; padding: var(--s-4) var(--s-6); background: #fdebdf; border-top: 1px solid var(--line); font-size: 1.1875rem; color: var(--ink); }
+.cal-closed .ico, .cal-rule .ico, .cal-extra .ico { flex: none; width: 1.4em; height: 1.4em; margin-top: .1em; color: var(--accent); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.cal-rule { display: flex; align-items: flex-start; gap: var(--s-3); margin: var(--s-5) 0 var(--s-6); font-size: 1.1875rem; max-width: none; }
+.cal-extra { display: flex; align-items: flex-start; gap: var(--s-3); margin: 0 0 var(--s-5); padding: var(--s-4) var(--s-5); border-radius: var(--radius); background: #fff; border: 1px solid var(--line); font-size: 1.1875rem; max-width: none; }
+.cal-extra[hidden] { display: none; }
+.closed-tag { display: block; font-weight: 700; font-size: 1rem; color: #4e5a63; }
+.wk-note { margin-top: 2px; font-size: 1rem; color: var(--muted); }
+.ev-note { margin-top: 2px; font-size: .9375rem; line-height: 1.3; color: var(--ink); }
+.ev > .ev-where, .ev > .ev-note { grid-column: 1 / -1; }
+.cl-note { margin-top: var(--s-1) !important; font-size: 1.0625rem; }
+/* The month's flyer, under the calendar */
+.flyer { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: var(--s-7); align-items: center; margin: var(--s-7) 0 0; }
+.flyer-img { display: block; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: #fff; }
+.flyer-img img { display: block; width: 100%; height: auto; }
+.flyer h3 { margin-bottom: var(--s-2); font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem); }
+.flyer-actions { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+@media (max-width: 860px) { .flyer { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); } .flyer-actions .btn { flex: 1 1 14rem; } }
 @media (max-width: 760px) {
   .cal-grid { display: none; }
   .cal-list { display: block; }
@@ -752,7 +780,7 @@ a.contact-row:hover .contact-value { color: var(--accent); text-decoration: unde
   .wk { padding: var(--s-3) var(--s-4); gap: var(--s-3); }
   .wk-icon { width: 50px; height: 50px; } .wk-icon svg { width: 28px; height: 28px; }
   .wk-name { font-size: 1.3125rem; }
-  .cal-foot { padding: var(--s-4); }
+  .cal-foot, .cal-closed { padding: var(--s-4); }
 }
 @media (max-width: 360px) { .cl-item { grid-template-columns: minmax(0, 1fr); } .cl-date { flex-direction: row; gap: var(--s-2); justify-content: flex-start; padding: var(--s-1) var(--s-3); } .cl-num { font-size: 1.5rem; } }
 
@@ -770,7 +798,7 @@ a.contact-row:hover .contact-value { color: var(--accent); text-decoration: unde
   html.print-cal body { background: #fff; padding: 0; }
   html.print-cal .skip, html.print-cal .site-header, html.print-cal .beach, html.print-cal .site-footer, html.print-cal .help-launcher, html.print-cal .call-bar, html.print-cal dialog, html.print-cal main > section:not(#calendar) { display: none !important; }
   html.print-cal #calendar { page: cal; padding: 0; background: #fff; }
-  html.print-cal #calendar .section-head, html.print-cal .next-up, html.print-cal .weekly, html.print-cal .cal-actions, html.print-cal .cal-deco, html.print-cal .cal-list { display: none !important; }
+  html.print-cal #calendar .section-head, html.print-cal .next-up, html.print-cal .weekly, html.print-cal .cal-actions, html.print-cal .cal-deco, html.print-cal .cal-list, html.print-cal .cal-rule, html.print-cal .cal-extra, html.print-cal .flyer { display: none !important; }
   html.print-cal .cal-grid { display: table !important; }
   html.print-cal .cal-card { box-shadow: none; border: 1px solid #999; }
   html.print-cal #calendar .wrap { width: 100%; }
@@ -781,7 +809,7 @@ a.contact-row:hover .contact-value { color: var(--accent); text-decoration: unde
   html.print-cal .cal-grid th { padding: 6px; }
   html.print-cal .cal-grid td { height: auto; padding: 4px 6px 6px; }
   html.print-cal .ev { margin-top: 4px; padding: 4px 8px 4px 6px; }
-  html.print-cal .cal-foot { padding: 8px 22px; }
+  html.print-cal .cal-foot, html.print-cal .cal-closed { padding: 8px 22px; }
   html.print-cal .today-badge { display: none; }
   html.print-cal .cal-grid td.is-today { box-shadow: none; }
   html.print-cal .th-long { display: none !important; } html.print-cal .th-short { display: inline !important; }
@@ -861,19 +889,22 @@ a.contact-row:hover .contact-value { color: var(--accent); text-decoration: unde
 .copy-btn { margin-top: var(--s-4); min-height: 48px; }
 .copy-status { min-height: 1.6em; margin-top: var(--s-2) !important; font-weight: 700; color: var(--palm-700); }
 .copy-status:empty { display: none; }
-.notice { max-width: 52rem; margin-top: var(--s-7); padding: var(--s-5) var(--s-6); border-radius: var(--radius); background: #fff8e6; border: 2px solid #e2b33c; }
-.notice h3 { margin-bottom: var(--s-2); font-size: 1.375rem; }
-.notice p { max-width: var(--measure); }
-.notice p:last-child { margin-bottom: 0; }
+.notice { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-5); align-items: start; margin-top: var(--s-5); padding: var(--s-6); border-radius: var(--radius); background: var(--gold); border: 4px solid var(--ocean-900); color: #111c26; }
+.notice-icon { width: 64px; height: 64px; fill: none; stroke: var(--ocean-900); stroke-width: 5; stroke-linecap: round; }
+.notice-icon .dot { fill: var(--ocean-900); stroke: none; }
+.notice h3 { margin-bottom: var(--s-2); font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem); color: var(--ocean-900); }
+.notice p { max-width: 60ch; margin: 0; font-size: clamp(1.375rem, 1.25rem + .6vw, 1.5625rem); font-weight: 700; line-height: 1.5; }
 .donate-thanks { text-align: center; }
 .donate-thanks-inner { max-width: 46rem; }
 .donate-thanks h2 { margin-inline: auto; }
 .donate-sign { font-weight: 700; color: var(--pink-700); }
 .donate-mission { font-size: 1.1875rem; }
 .donate-back a { font-weight: 700; }
+@media (max-width: 560px) { .notice { grid-template-columns: minmax(0, 1fr); gap: var(--s-3); } }
 @media (max-width: 900px) {
   .donate-hero-inner { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); }
   .donate-photo { max-width: 520px; }
   .ways { grid-template-columns: minmax(0, 1fr); }
   .notice { padding: var(--s-5) var(--s-4); }
+  .notice-icon { width: 48px; height: 48px; }
 }
