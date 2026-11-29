@@ -1,4 +1,4 @@
-/* Island Breeze: small, dependency-free enhancements.
+/* Island Breeze Seniors: small, dependency-free enhancements.
    Everything is progressive: without JS the page is complete and every link works. */
 (function () {
   'use strict';
@@ -578,7 +578,7 @@
     return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Island Breeze Seniors//Calendar//EN', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
       'UID:' + e.date + '-' + e.kind + '@islandbreezeseniors', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z',
       'DTSTART;TZID=America/Toronto:' + stamp(e.date, e.start), 'DTEND;TZID=America/Toronto:' + stamp(e.date, e.end),
-      'SUMMARY:' + k.name + ' (Island Breeze)', 'LOCATION:' + loc,
+      'SUMMARY:' + k.name + ' (Island Breeze Seniors)', 'LOCATION:' + loc,
       'DESCRIPTION:' + (k.desc + ' Questions? Call ' + data.owner.name + ' at ' + data.owner.phone + '.').replace(/,/g, '\\,'),
       'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
   }
@@ -611,6 +611,8 @@
         td.querySelector('.d-num').appendChild(badge);
       }
     });
+    // One-off dates left over from last month disappear once they've passed
+    each(calRoot.querySelectorAll('.cal-extra'), function (p) { if (p.getAttribute('data-date') < now.date) p.hidden = true; });
     // Phones: weeks that are over fold away behind one button
     each(calRoot.querySelectorAll('.cal-list'), function (list) {
       var past = Array.prototype.filter.call(list.querySelectorAll('.cl-week'), function (w) { return w.getAttribute('data-last') < now.date; });
@@ -924,7 +926,7 @@
     if (/^(thanks|thank you|thank u|thx|ty|thanx|cheers)\b/.test(t)) {
       reply = addBot('<p>You&rsquo;re welcome! Ask anything else, or reach a real person here:</p>', '', { full: true });
     } else if (/^(hi|hello|hey|hiya|good (morning|afternoon|evening))( there)?$/.test(t)) {
-      reply = addMsg('msg-bot', '<p>Hello! Ask me about this month&rsquo;s programs, where we meet, joining, or anything else about Island Breeze.</p>');
+      reply = addMsg('msg-bot', '<p>Hello! Ask me about this month&rsquo;s programs, where we meet, joining, or anything else about Island Breeze Seniors.</p>');
     } else if (/^(bye|goodbye|good bye|see you|cya)\b/.test(t)) {
       reply = addMsg('msg-bot', '<p>Goodbye, and take care! We hope to see you soon.</p>');
     } else {

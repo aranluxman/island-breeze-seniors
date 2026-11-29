@@ -445,7 +445,7 @@
     "14th ave",
     "fourteenth"
    ],
-   "answer": "Programs are held in the <strong>Amenity Room</strong> at <strong>Hagerman Corners Community Homes, 4460 14th Avenue, Markham, ON</strong>. Some events meet somewhere else: <strong>Seniors Circle</strong> on November 18 is at <strong>Milliken Church, 3 Clayton Drive</strong>. The calendar always shows the place. <a href=\"https://www.google.com/maps/dir/?api=1&amp;destination=4460+14th+Avenue%2C+Markham%2C+ON\" target=\"_blank\" rel=\"noopener\">Get directions in Google Maps</a>.",
+   "answer": "Programs are held in the <strong>Amenity Room</strong> at <strong>Hagerman Corners Community Homes, 4460 14th Avenue, Markham, ON</strong>. Some events meet somewhere else: the <strong>Seniors Circle Potluck</strong> on December 9 is at <strong>3 Clayton Drive</strong>, and the <strong>Seniors Christmas Lunch</strong> on December 16 is at <strong>Mandarin Restaurant, 88 Copper Creek Drive</strong>. The calendar always shows the place. <a href=\"https://www.google.com/maps/dir/?api=1&amp;destination=4460+14th+Avenue%2C+Markham%2C+ON\" target=\"_blank\" rel=\"noopener\">Get directions in Google Maps</a>.",
    "show": [
     "directions",
     "calendar"
@@ -603,11 +603,11 @@
     "clayton drive",
     "clayton dr"
    ],
-   "answer": "Seniors Circle on <strong>Wednesday, November 18, 1:00 to 3:00 p.m.</strong> meets at <strong>Milliken Church, 3 Clayton Drive, Markham</strong>, not at Hagerman Corners. Here are <a href=\"https://www.google.com/maps/dir/?api=1&amp;destination=3+Clayton+Drive%2C+Markham%2C+ON\" target=\"_blank\" rel=\"noopener\">directions to Milliken Church</a>."
+   "answer": "The Seniors Circle Potluck on <strong>Wednesday, December 9, 1:00 to 3:00 p.m.</strong> meets at <strong>Milliken Church, 3 Clayton Drive, Markham</strong>, not at Hagerman Corners. Here are <a href=\"https://www.google.com/maps/dir/?api=1&amp;destination=3+Clayton+Drive%2C+Markham%2C+ON\" target=\"_blank\" rel=\"noopener\">directions to Milliken Church</a>."
   },
   {
    "id": "owner",
-   "q": "Who runs Island Breeze?",
+   "q": "Who runs Island Breeze Seniors?",
    "keywords": [
     "owner",
     "owns",
@@ -642,18 +642,18 @@
     "ceo",
     "chief executive"
    ],
-   "answer": "Island Breeze was <strong>founded by Charmaine Hugh</strong> in 2018, and she is its Founder and CEO. It&rsquo;s a not-for-profit run by a volunteer board, with the help of volunteers and community facilitators. Charmaine is the person to call for program information: <a href=\"tel:+14163197763\">416-319-7763</a>. <a href=\"#founder\">Meet Charmaine</a>."
+   "answer": "Island Breeze Seniors was <strong>founded by Charmaine Hugh</strong> in 2018, and she is its Founder and CEO. It&rsquo;s a not-for-profit run by a volunteer board, with the help of volunteers and community facilitators. Charmaine is the person to call for program information: <a href=\"tel:+14163197763\">416-319-7763</a>. <a href=\"#founder\">Meet Charmaine</a>."
   },
   {
    "id": "founder-story",
-   "q": "Why did Charmaine start Island Breeze?",
+   "q": "Why did Charmaine start Island Breeze Seniors?",
    "keywords": [
     "why did charmaine start",
-    "why did charmaine start island breeze",
+    "why did charmaine start island breeze seniors",
     "why did she start",
     "why did she start it",
-    "why was island breeze started",
-    "why island breeze",
+    "why was island breeze seniors started",
+    "why island breeze seniors",
     "reason for starting",
     "what inspired",
     "why did charmaine",
@@ -682,7 +682,7 @@
     "biography",
     "bio"
    ],
-   "answer": "Charmaine was inspired by her late mother, <strong>Myrtle Powell</strong>, who often said there was no voice for Black seniors in the community, especially those from Caribbean backgrounds. Charmaine dedicates Island Breeze to her memory. Charmaine is a 2018 graduate of Seneca Polytechnic&rsquo;s Social Service Worker, Gerontology program. <a href=\"#founder\">Read her story</a>."
+   "answer": "Charmaine was inspired by her late mother, <strong>Myrtle Powell</strong>, who often said there was no voice for Black seniors in the community, especially those from Caribbean backgrounds. Charmaine dedicates Island Breeze Seniors to her memory. Charmaine is a 2018 graduate of Seneca Polytechnic&rsquo;s Social Service Worker, Gerontology program. <a href=\"#founder\">Read her story</a>."
   },
   {
    "id": "contact-person",
@@ -741,9 +741,9 @@
   },
   {
    "id": "about",
-   "q": "What is Island Breeze?",
+   "q": "What is Island Breeze Seniors?",
    "keywords": [
-    "what is island breeze",
+    "what is island breeze seniors",
     "about",
     "about you",
     "who are you",
@@ -795,7 +795,7 @@
     "founded in",
     "when did it start"
    ],
-   "answer": "Island Breeze was founded by Charmaine and incorporated as a federal not-for-profit in <strong>October 2018</strong>. Since then members have enjoyed workshops, outings, celebrations and weekly programs. See <em>Our story so far</em> on this page."
+   "answer": "Island Breeze Seniors was founded by Charmaine and incorporated as a federal not-for-profit in <strong>October 2018</strong>. Since then members have enjoyed workshops, outings, celebrations and weekly programs. See <em>Our story so far</em> on this page."
   },
   {
    "id": "caribbean",
@@ -889,7 +889,7 @@
     "retiree",
     "elderly"
    ],
-   "answer": "Island Breeze serves <strong>adults aged 55 and older</strong> in Markham. If you&rsquo;re not sure whether a program is right for you or someone you care for, just call or email and we&rsquo;ll talk it through."
+   "answer": "Island Breeze Seniors serves <strong>adults aged 55 and older</strong> in Markham. If you&rsquo;re not sure whether a program is right for you or someone you care for, just call or email and we&rsquo;ll talk it through."
   },
   {
    "id": "younger",
@@ -1075,7 +1075,7 @@
     "health care",
     "doctor"
    ],
-   "answer": "Island Breeze offers social, creative and wellness activities for older adults. If you have questions about specific care needs, please call Charmaine at <a href=\"tel:+14163197763\">416-319-7763</a> to talk it through before a visit."
+   "answer": "Island Breeze Seniors offers social, creative and wellness activities for older adults. If you have questions about specific care needs, please call Charmaine at <a href=\"tel:+14163197763\">416-319-7763</a> to talk it through before a visit."
   },
   {
    "id": "fitness-level",
@@ -1149,7 +1149,7 @@
     "allergy",
     "allergies"
    ],
-   "answer": "Food is part of many gatherings. This month there&rsquo;s a <strong>Pancake Breakfast</strong> (Wednesday, November 4, 10:00 a.m. to noon), and members have enjoyed community lunches, buffets and a tea party. For food on other days, or allergies, call Charmaine at <a href=\"tel:+14163197763\">416-319-7763</a>."
+   "answer": "Food is part of many gatherings. In December there&rsquo;s a <strong>Seniors Circle Potluck</strong> (Wednesday, December 9) and a <strong>Seniors Christmas Lunch</strong> at Mandarin Restaurant (Wednesday, December 16; each person pays for their own meal, $22.39 plus tax), and members have enjoyed community lunches, buffets and a tea party. For food on other days, or allergies, call Charmaine at <a href=\"tel:+14163197763\">416-319-7763</a>."
   },
   {
    "id": "cancel",
@@ -1310,7 +1310,7 @@
     "lest we forget",
     "11th"
    ],
-   "answer": "<strong>Remembrance Day</strong> is Wednesday, November 11. That day there&rsquo;s a <strong>Price Is Right Game</strong> from 11:00 a.m. to 1:00 p.m. in the Amenity Room.",
+   "answer": "<strong>Remembrance Day</strong> is November 11. Please check the calendar for that month, or call Charmaine at <a href=\"tel:+14163197763\">416-319-7763</a>.",
    "show": [
     "calendar"
    ]
@@ -1333,7 +1333,7 @@
     "celebrate",
     "black history month"
    ],
-   "answer": "Yes. Members have celebrated together at a holiday Christmas dinner (described as an annual event) and other special lunches and parties. The December calendar isn&rsquo;t posted yet. For holiday plans, call Charmaine at <a href=\"tel:+14163197763\">416-319-7763</a>."
+   "answer": "Yes. Members have celebrated together at a holiday Christmas dinner (described as an annual event) and other special lunches and parties. The <strong>Seniors Christmas Lunch</strong> is Wednesday, December 16, 12:00 to 2:30 p.m., at Mandarin Restaurant, 88 Copper Creek Drive, Markham. Programs are closed December 17 to 31 and return Monday, January 4, 2027. There is no program on a Monday that falls on a statutory holiday. For holiday plans, call Charmaine at <a href=\"tel:+14163197763\">416-319-7763</a>."
   },
   {
    "id": "activities",
@@ -1353,7 +1353,7 @@
     "interests",
     "hobbies"
    ],
-   "answer": "Every week in November there&rsquo;s <strong>Exercise Class</strong> (Mondays) and <strong>Chair Yoga</strong> (Tuesdays), plus a special Wednesday event: a pancake breakfast, a Price Is Right game, Seniors Circle and bingo. Members have also enjoyed crochet, dominoes, arts and crafts, pottery, drumming, poetry, dance, laughter yoga, a fashion show, a tea party and outings.",
+   "answer": "Every week there&rsquo;s <strong>Exercise Class</strong> (every Monday except statutory holidays) and <strong>Chair Yoga</strong> (Tuesdays), plus a special event most Wednesdays, such as games, Seniors Circle and the Christmas lunch. Members have also enjoyed crochet, dominoes, arts and crafts, pottery, drumming, poetry, dance, laughter yoga, a fashion show, a tea party and outings.",
    "show": [
     "calendar"
    ]
@@ -1371,7 +1371,7 @@
     "needlework",
     "quilting"
    ],
-   "answer": "A relaxed crochet class led by a volunteer instructor was shared as a weekly class in 2024 and 2025. It isn&rsquo;t on the November calendar, so call Charmaine at <a href=\"tel:+14163197763\">416-319-7763</a> to ask if it&rsquo;s running now."
+   "answer": "A relaxed crochet class led by a volunteer instructor was shared as a weekly class in 2024 and 2025. It isn&rsquo;t on the December calendar, so call Charmaine at <a href=\"tel:+14163197763\">416-319-7763</a> to ask if it&rsquo;s running now."
   },
   {
    "id": "dominoes",
@@ -1530,7 +1530,7 @@
     "hats",
     "carefirst tea"
    ],
-   "answer": "Yes: the Carefirst team hosted a <strong>tea party</strong> for Island Breeze members in July 2026. There are photos in the gallery."
+   "answer": "Yes: the Carefirst team hosted a <strong>tea party</strong> for Island Breeze Seniors members in July 2026. There are photos in the gallery."
   },
   {
    "id": "project-2026",
@@ -1567,7 +1567,7 @@
     "collaborate",
     "collaborators"
    ],
-   "answer": "We&rsquo;re grateful to <strong>Carefirst Seniors and Community Services Association</strong> (partner network since 2022), <strong>ACSA Community Services</strong> (2026 program partner), <strong>United Way Greater Toronto</strong> and <strong>South Markham</strong> (2026 program sponsors), plus <strong>Markham Museum</strong> and the <strong>YMCA in Markham</strong>, which have welcomed our members."
+   "answer": "We&rsquo;re grateful to <strong>Carefirst Seniors and Community Services Association</strong> (partner network since 2022), <strong>ACSA Community Services</strong> (2026 program partner), <strong>United Way Greater Toronto</strong> and <strong>South Markham</strong> (2026 program sponsors), <strong>Blessed Ways of Life</strong>, <strong>Holistic Vibrancy</strong>, <strong>York Region</strong>, <strong>MACCA</strong>, <strong>Senior Services Network</strong> and <strong>Functional Mind and Body</strong>, plus <strong>Markham Museum</strong> and the <strong>YMCA in Markham</strong>, which have welcomed our members."
   },
   {
    "id": "volunteer",
@@ -1585,7 +1585,7 @@
     "student hours",
     "community hours"
    ],
-   "answer": "Thank you! Island Breeze runs with the help of volunteers and community facilitators. Call Charmaine at <a href=\"tel:+14163197763\">416-319-7763</a> or email <a href=\"mailto:islandbreezeseniors@gmail.com\">islandbreezeseniors@<wbr>gmail.com</a> to talk about volunteering."
+   "answer": "Thank you! Island Breeze Seniors runs with the help of volunteers and community facilitators. Call Charmaine at <a href=\"tel:+14163197763\">416-319-7763</a> or email <a href=\"mailto:islandbreezeseniors@gmail.com\">islandbreezeseniors@<wbr>gmail.com</a> to talk about volunteering."
   },
   {
    "id": "donate",
@@ -1613,7 +1613,7 @@
     "where to donate",
     "make a donation"
    ],
-   "answer": "Thank you for thinking of us! You can donate by <strong>e-Transfer</strong> to <a href=\"mailto:islandbreezeseniors@gmail.com\">islandbreezeseniors@<wbr>gmail.com</a>, by <strong>cheque</strong> payable to <strong>Island Breeze Seniors Day Program Ltd.</strong>, or with <strong>cash</strong> (contact us to arrange it). Island Breeze is not a registered charity, so we can&rsquo;t issue tax receipts. <a href=\"donate\">See how to donate</a>."
+   "answer": "Thank you for thinking of us! You can donate by <strong>e-Transfer</strong> to <a href=\"mailto:islandbreezeseniors@gmail.com\">islandbreezeseniors@<wbr>gmail.com</a>, by <strong>cheque</strong> payable to <strong>Island Breeze Seniors Day Program Ltd.</strong>, or with <strong>cash</strong> (contact us to arrange it). Island Breeze Seniors is not a registered charity, so we can&rsquo;t issue tax receipts. <a href=\"donate\">See how to donate</a>."
   },
   {
    "id": "jobs",
