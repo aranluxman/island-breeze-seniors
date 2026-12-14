@@ -21,7 +21,7 @@
     TEXT: "#1d2b36",
     MUTED: "#3d4b56",
     FONT: '"Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif',
-    // Call-back requests are also emailed through the site's own FormSubmit contact form (same inbox as the form)
+    // Call-back requests are also emailed through the site's contact form endpoint (Web3Forms, same inbox and key as the form)
     LEAD_FORM: "#contact-form",
     // The launcher steps aside while these are on screen, so it never covers the form or the footer links
     HIDE_OVER: ["#contact", ".site-footer"]
@@ -265,20 +265,21 @@
     function forwardLead(lead, lastText) {
       var formEl = C.LEAD_FORM && document.querySelector(C.LEAD_FORM);
       var action = formEl && formEl.getAttribute("action");
-      if (!action || action.indexOf("formsubmit.co/") < 0) return;
+      var keyEl = formEl && formEl.querySelector('[name="access_key"]');
+      var key = keyEl ? keyEl.value : "";
+      if (!action || !/^[0-9a-f-]{36}$/i.test(key)) return;
       var body = {
-        _subject: "Island Breeze Seniors website: chatbot call-back request",
-        _template: "table",
-        _captcha: "false",
+        access_key: key,
+        subject: "Island Breeze Seniors website: chatbot call-back request",
+        from_name: "Island Breeze Seniors website",
         name: lead.name || "(not given)",
         phone: lead.phone || "",
-        email: lead.email || "",
         preferred_contact: lead.phone ? "Phone call back" : "Email",
         message: lead.message || lastText,
         sent_from: "Website chatbot"
       };
-      if (lead.email) body._replyto = lead.email;
-      fetch(action.replace("formsubmit.co/", "formsubmit.co/ajax/"), {
+      if (lead.email) body.email = lead.email;
+      fetch(action, {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify(body)

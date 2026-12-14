@@ -269,15 +269,8 @@
       btnText.textContent = 'Sending…';
       var data = {};
       new FormData(form).forEach(function (v, k) { data[k] = v; });
-      if (email.value.trim()) data._replyto = email.value.trim();
-      fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(data)
-      }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, body: j }; }); })
-        .then(function (res) {
-          // Only report success when the service confirms delivery.
-          if (!res.ok || String(res.body.success) !== 'true') throw new Error('not delivered');
+      postForm(data)
+        .then(function () {
           form.reset(); syncRequired();
           [name, phone, email].forEach(function (el) { el.removeAttribute('aria-invalid'); });
           showStatus('ok', 'Thank you, your message was sent. We&rsquo;ll be in touch soon. If it&rsquo;s urgent, please call <a href="tel:+14163197763">416-319-7763</a>.');
@@ -464,24 +457,37 @@
     if (data.email) lines.push('Email: ' + data.email);
     if (data.preferred_contact) lines.push('Please reach me by: ' + data.preferred_contact);
     if (data.message) lines.push('', data.message);
-    var href = 'mailto:islandbreezeseniors@gmail.com?subject=' + encodeURIComponent(data._subject || 'Island Breeze website enquiry') +
+    var href = 'mailto:islandbreezeseniors@gmail.com?subject=' + encodeURIComponent(data.subject || 'Island Breeze Seniors website enquiry') +
       '&body=' + encodeURIComponent(lines.join('\n'));
     return 'Sorry, we couldn&rsquo;t send your message. Please call us at <a href="tel:+14163197763">416-319-7763</a>, or <a href="' + href + '">send it by email instead</a> (your message is already filled in).';
   }
 
-  // Sends any of the new forms through the SAME FormSubmit endpoint as the main contact form.
+  // Every form on the page sends through the contact form's Web3Forms endpoint and access key,
+  // so changing the recipient is one edit in index.html. Gives up after 15 seconds so the
+  // button never hangs on "Sending…" if the service is slow or down.
   var contactForm = document.getElementById('contact-form');
   function postForm(data) {
-    var url = contactForm.getAttribute('action').replace('formsubmit.co/', 'formsubmit.co/ajax/');
-    return fetch(url, {
+    var keyEl = contactForm && contactForm.querySelector('[name="access_key"]');
+    var key = keyEl ? keyEl.value : '';
+    if (!/^[0-9a-f-]{36}$/i.test(key)) return Promise.reject(new Error('form not configured'));
+    var body = { access_key: key, from_name: 'Island Breeze Seniors website' };
+    Object.keys(data).forEach(function (k) {
+      if (k === 'botcheck' || k === 'redirect' || k === 'access_key' || data[k] === '') return;
+      body[k] = data[k];
+    });
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
+    return fetch(contactForm.getAttribute('action'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(data)
+      body: JSON.stringify(body),
+      signal: ctrl ? ctrl.signal : undefined
     }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, body: j }; }); })
       .then(function (res) {
+        clearTimeout(timer);
         // Only report success when the service confirms delivery.
         if (!res.ok || String(res.body.success) !== 'true') throw new Error('not delivered');
-      });
+      }, function (err) { clearTimeout(timer); throw err; });
   }
 
   var joinForm = document.getElementById('join-form');
@@ -527,8 +533,7 @@
       jBtn.disabled = true;
       jBtnText.textContent = 'Sending…';
       var data = {};
-      new FormData(joinForm).forEach(function (v, k) { if (v !== '' || k === '_honey') data[k] = v; });
-      if (jEmail.value.trim()) data._replyto = jEmail.value.trim();
+      new FormData(joinForm).forEach(function (v, k) { data[k] = v; });
       postForm(data).then(function () {
         joinForm.reset(); jSync();
         [jName, jPhone, jEmail].forEach(function (el) { el.removeAttribute('aria-invalid'); });
