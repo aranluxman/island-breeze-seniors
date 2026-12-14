@@ -1122,17 +1122,18 @@
           <div class="form-intro reveal">
             <h2 class="form-title">Send us a message</h2>
             <p>Ask a question or request a call back. Only your name and one way to reach you are needed.</p>
-            <p class="privacy"><strong>Your privacy:</strong> we use your details only to reply to you. This form is delivered by email through FormSubmit, a third-party form service, to the inbox that handles enquiries for this website. We don&rsquo;t add you to any mailing list.</p>
+            <p class="privacy"><strong>Your privacy:</strong> we use your details only to reply to you. This form is delivered by email through Web3Forms, a third-party form service, to the inbox that handles enquiries for this website. We don&rsquo;t add you to any mailing list.</p>
           </div>
-          <!-- Delivery: FormSubmit, to the organization's inbox. The Join Now form and the chat assistant read this same action. -->
-          <form class="contact-form reveal" id="contact-form" action="https://formsubmit.co/islandbreezeseniors@gmail.com" method="POST" novalidate>
-            <input type="hidden" name="_subject" value="Island Breeze Seniors website enquiry">
-            <input type="hidden" name="_template" value="table">
-            <input type="hidden" name="_captcha" value="false">
-            <input type="hidden" name="_next" value="https://island-breeze-seniors.pages.dev/thanks.html">
+          <!-- Delivery: Web3Forms, to islandbreezeseniors@gmail.com (the inbox is set by the access key).
+               The Join Now form and the chat assistant send with this same action and key. -->
+          <form class="contact-form reveal" id="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+            <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+            <input type="hidden" name="subject" value="Island Breeze Seniors website enquiry">
+            <input type="hidden" name="from_name" value="Island Breeze Seniors website">
+            <input type="hidden" name="redirect" value="https://islandbreezeseniors.ca/thanks.html">
             <div class="hp" aria-hidden="true">
               <label for="f-honey">Leave this field empty</label>
-              <input type="text" id="f-honey" name="_honey" tabindex="-1" autocomplete="off">
+              <input type="text" id="f-honey" name="botcheck" tabindex="-1" autocomplete="off">
             </div>
 
             <div class="field">
@@ -1226,14 +1227,12 @@
     <div class="sheet-view" data-view="message" hidden>
       <button class="back-btn" type="button" data-show="choices"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>Other ways to reach us</button>
       <form class="mini-form" id="join-form" novalidate>
-        <input type="hidden" name="_subject" value="Island Breeze Seniors website: Join Now message">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="subject" value="Island Breeze Seniors website: Join Now message">
         <input type="hidden" name="sent_from" value="Join Now panel">
         <input type="hidden" name="question_asked" value="">
         <div class="hp" aria-hidden="true">
           <label for="j-honey">Leave this field empty</label>
-          <input type="text" id="j-honey" name="_honey" tabindex="-1" autocomplete="off">
+          <input type="text" id="j-honey" name="botcheck" tabindex="-1" autocomplete="off">
         </div>
         <div class="field">
           <label for="j-name">Your name</label>

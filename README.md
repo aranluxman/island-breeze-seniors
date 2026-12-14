@@ -64,21 +64,22 @@ The grid in "Our story so far" comes from `partners` in the content file. To add
 1. `npm i --no-save sharp`, then `node scripts/optimize-logos.mjs "GHSI Logo.png" ghsi`
 2. Add `{ "name": "...", "base": "ghsi", "w": ..., "h": ... }` (the script prints the size) and run `node scripts/render-content.mjs`.
 
-## Contact form (FormSubmit)
+## Contact form (Web3Forms)
 
-The form posts to `https://formsubmit.co/islandbreezeseniors@gmail.com`, the organization's inbox (Dec 2026).
+The contact form, the Join Now form and the chat assistant's call-back requests all send through **Web3Forms** (`https://api.web3forms.com/submit`) to **islandbreezeseniors@gmail.com**. FormSubmit was dropped in Dec 2026 after it began timing out and returning "Server Error".
 
-- Visitors choose **"Call me back"** (phone required, email optional) or **"Email me"** (email required).
-- There's no newsletter checkbox, because no mailing-list workflow exists.
-- A success message appears only when FormSubmit replies `success: "true"`. If a message can't be delivered (form not yet activated, network failure, any other reply), the visitor sees the phone number and a **"send it by email instead"** link that opens their email app with their name, contact details and message already filled in, so nothing they typed is lost.
-- **Activation:** the first submission to a new address sends an "Activate Form" email to that inbox (check Spam too). Nothing is delivered until someone clicks it. After changing the recipient, send one test from the live site, have the inbox owner click Activate, then send a second test to confirm delivery.
-- After activating, you can replace the email in the form `action` with the random alias FormSubmit provides, so the address isn't visible in the page source.
+- **The access key decides the inbox.** It's the hidden `access_key` field at the top of the contact form in `public/index.html`. Every other form reads it from there, so it's one edit. To get or replace one, enter the inbox address at web3forms.com; the key is emailed to that inbox. The key is meant to be public, so it can sit in the page.
+- Until a real key is in place, the forms don't try to send. Visitors get the phone number and a **"send it by email instead"** link, with their message already filled in.
+- Visitors choose **"Call me back"** (phone required, email optional) or **"Email me"** (email required). An email address they give becomes the reply-to.
+- A success message appears only when Web3Forms replies `success: true`. Any other reply, a network failure, or no answer within **15 seconds** shows the phone number and the email link instead, so the button never hangs on "Sending…".
+- Spam: a hidden `botcheck` field (bots fill it in, people don't). Free plan: 250 messages a month.
+- Without JavaScript, the form posts directly and Web3Forms redirects to `thanks.html`.
 
 ## Join Now panel and chat assistant
 
 - **Join Now** (header) opens a panel: Call, Email, or Send a message. Without JavaScript it's a link to the contact form.
 - **Ask a question** (bottom-right) is `public/chat-widget.js`, an AI chat assistant (Nov 2026). It replaced the scripted Help assistant described below. The widget calls the `ib-chat` Supabase Edge Function (project "Physio & TheLuxs", tables prefixed `ib_`), which answers only from the Island Breeze knowledge file plus the live `data/calendar.json`, so a new month's calendar reaches the bot as soon as it's published. Knowledge changes go through the Teach page (`train.html`, kept outside this repo with the backend source in `../island-breeze-chatbot/`), not this repo.
-- Call-back requests the bot collects are saved in Supabase (`ib_leads`) and also emailed through the contact form's FormSubmit address (read from `#contact-form`, so on pages without that form only the Supabase copy exists).
+- Call-back requests the bot collects are saved in Supabase (`ib_leads`) and also emailed through the contact form's Web3Forms endpoint and key (read from `#contact-form`, so on pages without that form only the Supabase copy exists).
 - The widget tells visitors their messages go to an AI service and are saved. Keep that notice accurate.
 
 ### Old scripted Help assistant (retired)
@@ -89,7 +90,7 @@ Its markup was removed from `index.html`; its code in `main.js` and `data/faq.js
 - Typos are fine: about 300 common misspellings are fixed first ("loction", "excercise", "wensday", "Charmain"), and any remaining word within one or two letters of a keyword (including swapped letters) still matches. Words it already knows are never treated as typos of other words.
 - When it isn't sure, it says so and offers Call / Email / Send a message, plus "You might also ask" suggestions. No tracking, cookies or third-party scripts; nothing is stored.
 - To add an answer, add an entry to `faq.json` (`q`, `keywords`, `answer`). Only add facts that are on the site or confirmed by the owner.
-- Both new forms send through the **same FormSubmit address as the main contact form** — they read it from that form's `action`, so changing the recipient is one edit.
+- Both forms send through the **same Web3Forms endpoint and access key as the main contact form**. They read both from that form, so changing the recipient is one edit.
 
 ## Images
 
