@@ -58,14 +58,13 @@ This rewrites the marked blocks (`<!-- @content:NAME -->`) in `public/index.html
 
 ## Contact form (FormSubmit)
 
-The form posts to `https://formsubmit.co/aran.luxman@gmail.com` (**temporary** recipient).
+The form posts to `https://formsubmit.co/islandbreezeseniors@gmail.com`, the organization's inbox (Dec 2026).
 
 - Visitors choose **"Call me back"** (phone required, email optional) or **"Email me"** (email required).
 - There's no newsletter checkbox, because no mailing-list workflow exists.
-- A success message appears only when FormSubmit replies `success: "true"`. An unactivated form, a network failure or any other reply shows an error with the phone number.
-- **Activation:** the first real submission sends a confirmation email to the recipient, and nothing is delivered until it's clicked. Test once from the live site after publishing.
-- After activating, replace the email in the form `action` with the random alias FormSubmit provides, so the address isn't visible in the page source.
-- Before handover, switch to the organization's inbox (it needs its own activation) and keep the privacy note accurate.
+- A success message appears only when FormSubmit replies `success: "true"`. If a message can't be delivered (form not yet activated, network failure, any other reply), the visitor sees the phone number and a **"send it by email instead"** link that opens their email app with their name, contact details and message already filled in, so nothing they typed is lost.
+- **Activation:** the first submission to a new address sends an "Activate Form" email to that inbox (check Spam too). Nothing is delivered until someone clicks it. After changing the recipient, send one test from the live site, have the inbox owner click Activate, then send a second test to confirm delivery.
+- After activating, you can replace the email in the form `action` with the random alias FormSubmit provides, so the address isn't visible in the page source.
 
 ## Join Now panel and Help assistant
 

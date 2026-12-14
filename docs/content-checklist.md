@@ -49,7 +49,7 @@ Source links were removed from the hero, the 2026 project and the milestones at 
 - [ ] **Logos:** permission from Carefirst, United Way and others before showing any logo.
 - [ ] **Photo details:** event and date for the group photo (white T-shirts), the "Honoring" celebration, the tea party (is it the Carefirst tea party, July 2026?) and the community lunch. Captions stay general until confirmed.
 - [ ] **Poster thumbnails:** the small photos on the 2026 poster look AI-generated, so they're not used as member photos.
-- [ ] **Form recipient:** currently a temporary address; switch to the organization's inbox (the Join Now and Help forms follow automatically).
+- [ ] **Form recipient:** switched to islandbreezeseniors@gmail.com (Dec 2026). Still open: the owner clicks FormSubmit's "Activate Form" email after the first test, then a second test confirms delivery.
 - [ ] **Creative activities photo:** no crochet, crafts or pottery photo yet; the card shows an illustrated icon panel until one exists (add it as `photoSlots.creative`).
 - [ ] **Program hours:** not published, and deliberately left out of structured data (`openingHours`) until confirmed.
 

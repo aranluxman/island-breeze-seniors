@@ -43,7 +43,7 @@ const timeHtml = (a, b) => {
 const shortRange = (a, b) => timeRange(a, b).replace(/:00/g, '');
 const venueOf = (e) => cal.venues[e.venue || cal.defaultVenue];
 const venueLine = (v) => [v.room, v.name].filter(Boolean).join(', ');
-const venueFull = (v) => [v.room, v.name, v.street + ', ' + v.city].filter(Boolean).join(', ');
+const venueFull = (v) => [v.room, v.name, v.street.replace(/ Avenue$/, ' Ave') + ', ' + v.city + ', ' + v.region].filter(Boolean).join(', ');
 const longDate = (s) => { const d = parseDate(s); return `${DAYS[d.wd]}, ${MONTHS[d.m - 1]} ${d.d}`; };
 const kindOf = (e) => cal.kinds[e.kind];
 // The month to feature: the first one that hasn't ended yet, else the latest.

@@ -283,7 +283,7 @@
           showStatus('ok', 'Thank you, your message was sent. We&rsquo;ll be in touch soon. If it&rsquo;s urgent, please call <a href="tel:+14163197763">416-319-7763</a>.');
         })
         .catch(function () {
-          showStatus('err', 'Sorry, we couldn&rsquo;t send your message. Please try again, or call us at <a href="tel:+14163197763">416-319-7763</a>.');
+          showStatus('err', failMsg(data));
         })
         .then(function () { submitBtn.disabled = false; btnText.textContent = 'Send message'; });
     });
@@ -456,6 +456,19 @@
     joinPanel.querySelector('#j-name').focus();
   }
 
+  // If a form can't be delivered, nothing the visitor typed is lost: the error offers a call,
+  // and an email to the organization with their details and message already filled in.
+  function failMsg(data) {
+    var lines = ['Name: ' + (data.name || '')];
+    if (data.phone) lines.push('Phone: ' + data.phone);
+    if (data.email) lines.push('Email: ' + data.email);
+    if (data.preferred_contact) lines.push('Please reach me by: ' + data.preferred_contact);
+    if (data.message) lines.push('', data.message);
+    var href = 'mailto:islandbreezeseniors@gmail.com?subject=' + encodeURIComponent(data._subject || 'Island Breeze website enquiry') +
+      '&body=' + encodeURIComponent(lines.join('\n'));
+    return 'Sorry, we couldn&rsquo;t send your message. Please call us at <a href="tel:+14163197763">416-319-7763</a>, or <a href="' + href + '">send it by email instead</a> (your message is already filled in).';
+  }
+
   // Sends any of the new forms through the SAME FormSubmit endpoint as the main contact form.
   var contactForm = document.getElementById('contact-form');
   function postForm(data) {
@@ -521,7 +534,7 @@
         [jName, jPhone, jEmail].forEach(function (el) { el.removeAttribute('aria-invalid'); });
         jShow('ok', 'Thank you, your message was sent. We&rsquo;ll be in touch soon. If it&rsquo;s urgent, please call <a href="tel:+14163197763">416-319-7763</a>.');
       }).catch(function () {
-        jShow('err', 'Sorry, we couldn&rsquo;t send your message. Please call us at <a href="tel:+14163197763">416-319-7763</a> or email <a href="mailto:islandbreezeseniors@gmail.com">islandbreezeseniors@gmail.com</a>.');
+        jShow('err', failMsg(data));
       }).then(function () { jBtn.disabled = false; jBtnText.textContent = 'Send message'; });
     });
   }
