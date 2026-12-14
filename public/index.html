@@ -145,41 +145,6 @@
     "@graph": [
       {
         "@type": "Event",
-        "name": "Exercise Class, Island Breeze Seniors Day Program",
-        "description": "A group exercise class to keep moving together. Every Monday except statutory holidays. For adults 55+ in Markham. Contact Charmaine at 416-319-7763.",
-        "startDate": "2026-11-30T14:00:00-05:00",
-        "endDate": "2026-11-30T15:00:00-05:00",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Amenity Room, Hagerman Corners Community Homes",
-          "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "4460 14th Avenue",
-            "addressLocality": "Markham",
-            "addressRegion": "ON",
-            "postalCode": "L3R 1H1",
-            "addressCountry": "CA"
-          }
-        },
-        "image": [
-          "https://island-breeze-seniors.pages.dev/img/og-image.jpg"
-        ],
-        "organizer": {
-          "@type": "NGO",
-          "@id": "https://island-breeze-seniors.pages.dev/#org",
-          "name": "Island Breeze Seniors Day Program",
-          "url": "https://island-breeze-seniors.pages.dev/"
-        },
-        "audience": {
-          "@type": "PeopleAudience",
-          "suggestedMinAge": 55
-        },
-        "url": "https://island-breeze-seniors.pages.dev/#calendar"
-      },
-      {
-        "@type": "Event",
         "name": "Chair Yoga, Island Breeze Seniors Day Program",
         "description": "Yoga done seated or with the support of a chair. For adults 55+ in Markham. Contact Charmaine at 416-319-7763.",
         "startDate": "2026-12-01T13:00:00-05:00",
@@ -531,8 +496,8 @@
       </a>
       <nav id="nav" class="nav" aria-label="Main">
         <a href="#calendar">Calendar</a>
-        <a href="#join">Joining</a>
         <a href="#about">About</a>
+        <a href="#join">Joining</a>
         <a href="#visit">Visit &amp; contact</a>
         <a href="donate">Donate</a>
       </nav>
@@ -593,7 +558,7 @@
         <dl class="facts" aria-label="At a glance">
           <div><dt>For</dt><dd>Adults 55+ and their caregivers</dd></div>
           <div><dt>What</dt><dd>Exercise, chair yoga, games, breakfasts and social events</dd></div>
-          <div><dt>Where</dt><dd>Amenity Room, Hagerman Corners Community Homes, 4460 14th Avenue</dd></div>
+          <div><dt>Where</dt><dd>Amenity Room, Hagerman Corners Community Homes, 4460 14th Ave, Markham, ON</dd></div>
           <div><dt>Times</dt><dd><!-- @content:hero-times -->Mondays 2 to 3 p.m. (except statutory holidays), Tuesdays 1 to 2 p.m., Wednesday events. <a href="#calendar">See the calendar</a><!-- /@content:hero-times --></dd></div>
         </dl>
       </div>
@@ -614,7 +579,6 @@
         </div>
         <div class="next-up" hidden></div>
 <!-- @content:calendar -->
-          <p class="cal-extra" data-date="2026-11-30"><svg class="ico" aria-hidden="true"><use href="#a-exercise"/></svg><span><strong>Monday, November 30:</strong> Exercise Class, 2:00 to 3:00 p.m., Amenity Room</span></p>
           <div class="cal is-featured" data-month="2026-12">
             <ul class="weekly reveal" role="list" aria-label="Every week in December">
               <li class="wk" data-accent="palm"><span class="wk-icon"><svg aria-hidden="true"><use href="#a-exercise"/></svg></span><span class="wk-text"><span class="wk-day">Every Monday</span><strong class="wk-name">Exercise Class</strong><span class="wk-time">2:00 to 3:00 p.m.</span><span class="wk-note">Except statutory holidays</span></span></li>
@@ -627,7 +591,7 @@
                 <svg class="cal-palms" viewBox="0 0 400 160" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false"><use href="#palm" x="268" y="-6" width="120" height="170"/><g transform="translate(722 0) scale(-1 1)"><use href="#palm" x="318" y="30" width="86" height="132"/></g></svg>
                 <div class="cal-head-text">
                   <h3 class="cal-title">December 2026</h3>
-                  <p class="cal-sub"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span>Program location: Hagerman Corners Community Homes, 4460 14th Avenue, Markham, ON (Amenity Room)</span></p>
+                  <p class="cal-sub"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span>Program location: Hagerman Corners Community Homes, 4460 14th Ave, Markham, ON (Amenity Room)</span></p>
                 </div>
                 <div class="cal-actions">
                   <button class="btn btn-light cal-print" type="button" hidden><svg class="ico" aria-hidden="true"><use href="#a-print"/></svg>Print calendar</button>
@@ -848,6 +812,21 @@
     </section>
 
 
+    <!-- ABOUT -->
+    <section id="about" class="section" aria-labelledby="about-title">
+      <div class="wrap about-grid">
+        <div class="reveal">
+          <h2 id="about-title">A community built on friendship</h2>
+          <p>Island Breeze Seniors Day Program is a not-for-profit organization run by a volunteer board with the help of volunteers and community facilitators. Our social programs for seniors in Markham and York Region bring older adults together to stay active, stay connected and enjoy life, and we welcome the caregivers who support them.</p>
+          <p>Our roots are Caribbean, and so is our welcome: warm, friendly and full of good conversation. Everyone 55 and older is welcome to join.</p>
+        </div>
+        <figure class="mission reveal">
+          <blockquote><p>Supporting seniors&rsquo; well-being through advocacy and resources.</p></blockquote>
+          <figcaption>Our mission <span class="mission-tag">Where Every Senior Matters</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
     <!-- JOINING -->
     <section id="join" class="section section-tint" aria-labelledby="join-title">
       <div class="wrap">
@@ -911,21 +890,6 @@
           <!-- /@content:faq -->
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- ABOUT -->
-    <section id="about" class="section" aria-labelledby="about-title">
-      <div class="wrap about-grid">
-        <div class="reveal">
-          <h2 id="about-title">A community built on friendship</h2>
-          <p>Island Breeze Seniors Day Program is a not-for-profit organization run by a volunteer board with the help of volunteers and community facilitators. Our social programs for seniors in Markham and York Region bring older adults together to stay active, stay connected and enjoy life, and we welcome the caregivers who support them.</p>
-          <p>Our roots are Caribbean, and so is our welcome: warm, friendly and full of good conversation. Everyone 55 and older is welcome to join.</p>
-        </div>
-        <figure class="mission reveal">
-          <blockquote><p>Supporting seniors&rsquo; well-being through advocacy and resources.</p></blockquote>
-          <figcaption>Our mission <span class="mission-tag">Where Every Senior Matters</span></figcaption>
-        </figure>
       </div>
     </section>
 
@@ -1160,8 +1124,8 @@
             <p>Ask a question or request a call back. Only your name and one way to reach you are needed.</p>
             <p class="privacy"><strong>Your privacy:</strong> we use your details only to reply to you. This form is delivered by email through FormSubmit, a third-party form service, to the inbox that handles enquiries for this website. We don&rsquo;t add you to any mailing list.</p>
           </div>
-          <!-- Delivery: FormSubmit. TEMPORARY recipient: switch to the organization's address (and re-activate) before handover. -->
-          <form class="contact-form reveal" id="contact-form" action="https://formsubmit.co/aran.luxman@gmail.com" method="POST" novalidate>
+          <!-- Delivery: FormSubmit, to the organization's inbox. The Join Now form and the chat assistant read this same action. -->
+          <form class="contact-form reveal" id="contact-form" action="https://formsubmit.co/islandbreezeseniors@gmail.com" method="POST" novalidate>
             <input type="hidden" name="_subject" value="Island Breeze Seniors website enquiry">
             <input type="hidden" name="_template" value="table">
             <input type="hidden" name="_captcha" value="false">
@@ -1225,8 +1189,8 @@
       </div>
       <nav class="footer-links" aria-label="Footer">
         <a href="#calendar">Calendar</a>
-        <a href="#join">How to join</a>
         <a href="#about">About</a>
+        <a href="#join">How to join</a>
         <a href="#story">Our story</a>
         <a href="#partners">Partners</a>
         <a href="donate">Donate</a>

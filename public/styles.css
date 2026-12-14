@@ -832,7 +832,7 @@ a.contact-row:hover .contact-value { color: var(--accent); text-decoration: unde
 }
 
 /* ---------- Founder: Charmaine Hugh, and the tribute to her mother ---------- */
-.section-founder { overflow: clip; background: var(--tint); }
+.section-founder { overflow: clip; }
 .founder-grid { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: var(--s-8); align-items: start; }
 .founder-photo { position: relative; isolation: isolate; margin: 0; }
 .founder-palm { position: absolute; z-index: -1; left: -104px; bottom: -4px; width: 190px; height: 254px; --palm-trunk: #7a4e2c; --palm-leaf: #1f7a3a; --palm-nut: #5a3a22; transform: scaleX(-1); }
