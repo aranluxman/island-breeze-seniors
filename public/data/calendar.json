@@ -4,7 +4,7 @@
     "name": "Charmaine",
     "role": "Founder",
     "phone": "416-319-7763",
-    "_source": "Owner/site builder, Nov 2026 (name and role). The November 2026 calendar says: Contact Charmaine for information, 416-319-7763."
+    "_source": "Owner/site builder, Nov 2026 (name and role). The December 2026 calendar says: Contact Charmaine for information, 416-319-7763."
   },
   "timezone": "-05:00",
   "defaultVenue": "hagerman",
@@ -26,6 +26,15 @@
       "region": "ON",
       "postal": "",
       "map": "https://www.google.com/maps/dir/?api=1&destination=3+Clayton+Drive%2C+Markham%2C+ON"
+    },
+    "mandarin": {
+      "name": "Mandarin Restaurant",
+      "room": "",
+      "street": "88 Copper Creek Drive",
+      "city": "Markham",
+      "region": "ON",
+      "postal": "",
+      "map": "https://www.google.com/maps/dir/?api=1&destination=88+Copper+Creek+Drive%2C+Markham%2C+ON"
     }
   },
   "kinds": {
@@ -33,13 +42,15 @@
       "name": "Exercise Class",
       "icon": "a-exercise",
       "accent": "palm",
-      "desc": "A group exercise class to keep moving together."
+      "desc": "A group exercise class to keep moving together. Every Monday except statutory holidays.",
+      "weekly": true
     },
     "chair-yoga": {
       "name": "Chair Yoga",
       "icon": "a-chair-yoga",
       "accent": "ocean",
-      "desc": "Yoga done seated or with the support of a chair."
+      "desc": "Yoga done seated or with the support of a chair.",
+      "weekly": true
     },
     "pancake": {
       "name": "Pancake Breakfast",
@@ -64,119 +75,34 @@
       "icon": "a-bingo",
       "accent": "sunset",
       "desc": "Bingo with friends."
+    },
+    "game-day": {
+      "name": "Game Day",
+      "icon": "a-domino",
+      "accent": "sunset",
+      "desc": "Games with friends: Senior Friendly Feud."
+    },
+    "potluck": {
+      "name": "Seniors Circle Potluck",
+      "icon": "a-circle",
+      "accent": "pink",
+      "desc": "A Seniors Circle potluck. Note the different location: 3 Clayton Drive, Markham."
+    },
+    "christmas-lunch": {
+      "name": "Seniors Christmas Lunch",
+      "icon": "a-dinner",
+      "accent": "sunset",
+      "desc": "Christmas lunch together at Mandarin Restaurant. Each person pays for their own meal: $22.39 plus tax."
     }
   },
-  "weekly": "In November: Exercise Class every Monday (2 to 3 p.m.) and Chair Yoga every Tuesday (1 to 2 p.m.), plus a special event on Wednesdays.",
+  "weekly": "In December: Exercise Class every Monday (2 to 3 p.m.) and Chair Yoga every Tuesday (1 to 2 p.m.), plus a special event on Wednesdays. There are programs every Monday except statutory holidays (no program on a Monday that falls on a statutory holiday). Closed for the holidays: December 17 to 31. Programs return Monday, January 4, 2027.",
+  "mondayRule": "There are programs every Monday except statutory holidays (no program on a Monday that falls on a statutory holiday).",
   "months": [
     {
       "id": "2026-11",
       "title": "November 2026",
-      "pdf": "calendar/november-2026.pdf",
-      "observances": [
-        {
-          "date": "2026-11-11",
-          "name": "Remembrance Day",
-          "icon": "a-poppy"
-        }
-      ],
+      "observances": [],
       "events": [
-        {
-          "date": "2026-11-02",
-          "kind": "exercise",
-          "start": "14:00",
-          "end": "15:00",
-          "time": "2:00 to 3:00 p.m.",
-          "when": "Monday, November 2"
-        },
-        {
-          "date": "2026-11-03",
-          "kind": "chair-yoga",
-          "start": "13:00",
-          "end": "14:00",
-          "time": "1:00 to 2:00 p.m.",
-          "when": "Tuesday, November 3"
-        },
-        {
-          "date": "2026-11-04",
-          "kind": "pancake",
-          "start": "10:00",
-          "end": "12:00",
-          "time": "10:00 a.m. to noon",
-          "when": "Wednesday, November 4"
-        },
-        {
-          "date": "2026-11-09",
-          "kind": "exercise",
-          "start": "14:00",
-          "end": "15:00",
-          "time": "2:00 to 3:00 p.m.",
-          "when": "Monday, November 9"
-        },
-        {
-          "date": "2026-11-10",
-          "kind": "chair-yoga",
-          "start": "13:00",
-          "end": "14:00",
-          "time": "1:00 to 2:00 p.m.",
-          "when": "Tuesday, November 10"
-        },
-        {
-          "date": "2026-11-11",
-          "kind": "price-is-right",
-          "start": "11:00",
-          "end": "13:00",
-          "time": "11:00 a.m. to 1:00 p.m.",
-          "when": "Wednesday, November 11"
-        },
-        {
-          "date": "2026-11-16",
-          "kind": "exercise",
-          "start": "14:00",
-          "end": "15:00",
-          "time": "2:00 to 3:00 p.m.",
-          "when": "Monday, November 16"
-        },
-        {
-          "date": "2026-11-17",
-          "kind": "chair-yoga",
-          "start": "13:00",
-          "end": "14:00",
-          "time": "1:00 to 2:00 p.m.",
-          "when": "Tuesday, November 17"
-        },
-        {
-          "date": "2026-11-18",
-          "kind": "seniors-circle",
-          "start": "13:00",
-          "end": "15:00",
-          "venue": "milliken",
-          "time": "1:00 to 3:00 p.m.",
-          "when": "Wednesday, November 18"
-        },
-        {
-          "date": "2026-11-23",
-          "kind": "exercise",
-          "start": "14:00",
-          "end": "15:00",
-          "time": "2:00 to 3:00 p.m.",
-          "when": "Monday, November 23"
-        },
-        {
-          "date": "2026-11-24",
-          "kind": "chair-yoga",
-          "start": "13:00",
-          "end": "14:00",
-          "time": "1:00 to 2:00 p.m.",
-          "when": "Tuesday, November 24"
-        },
-        {
-          "date": "2026-11-25",
-          "kind": "bingo",
-          "start": "11:00",
-          "end": "12:45",
-          "time": "11:00 a.m. to 12:45 p.m.",
-          "when": "Wednesday, November 25"
-        },
         {
           "date": "2026-11-30",
           "kind": "exercise",
@@ -184,6 +110,87 @@
           "end": "15:00",
           "time": "2:00 to 3:00 p.m.",
           "when": "Monday, November 30"
+        }
+      ]
+    },
+    {
+      "id": "2026-12",
+      "title": "December 2026",
+      "pdf": "calendar/december-2026.pdf",
+      "observances": [],
+      "closed": {
+        "from": "2026-12-17",
+        "to": "2026-12-31",
+        "label": "Closed for the holidays",
+        "returns": "2027-01-04"
+      },
+      "events": [
+        {
+          "date": "2026-12-01",
+          "kind": "chair-yoga",
+          "start": "13:00",
+          "end": "14:00",
+          "time": "1:00 to 2:00 p.m.",
+          "when": "Tuesday, December 1"
+        },
+        {
+          "date": "2026-12-02",
+          "kind": "game-day",
+          "start": "11:00",
+          "end": "13:00",
+          "time": "11:00 a.m. to 1:00 p.m.",
+          "when": "Wednesday, December 2"
+        },
+        {
+          "date": "2026-12-07",
+          "kind": "exercise",
+          "start": "14:00",
+          "end": "15:00",
+          "time": "2:00 to 3:00 p.m.",
+          "when": "Monday, December 7"
+        },
+        {
+          "date": "2026-12-08",
+          "kind": "chair-yoga",
+          "start": "13:00",
+          "end": "14:00",
+          "time": "1:00 to 2:00 p.m.",
+          "when": "Tuesday, December 8"
+        },
+        {
+          "date": "2026-12-09",
+          "kind": "potluck",
+          "start": "13:00",
+          "end": "15:00",
+          "venue": "milliken",
+          "time": "1:00 to 3:00 p.m.",
+          "when": "Wednesday, December 9"
+        },
+        {
+          "date": "2026-12-14",
+          "kind": "exercise",
+          "start": "14:00",
+          "end": "15:00",
+          "time": "2:00 to 3:00 p.m.",
+          "when": "Monday, December 14"
+        },
+        {
+          "date": "2026-12-15",
+          "kind": "chair-yoga",
+          "start": "13:00",
+          "end": "14:00",
+          "time": "1:00 to 2:00 p.m.",
+          "when": "Tuesday, December 15"
+        },
+        {
+          "date": "2026-12-16",
+          "kind": "christmas-lunch",
+          "start": "12:00",
+          "end": "14:30",
+          "venue": "mandarin",
+          "note": "Each person pays for their own meal: $22.39 plus tax.",
+          "time": "12:00 to 2:30 p.m.",
+          "when": "Wednesday, December 16"
         }
       ]
     }

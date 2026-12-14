@@ -1,5 +1,5 @@
 {
-  "_readme": "Edit this file to update the monthly calendar, activities, milestones, collaborators, sponsors and FAQ, then run: node scripts/render-content.mjs. Text fields may contain simple HTML (<a>, <strong>, <em>). Only add facts with a source or confirmed by the owner. NEW MONTH: add an object to calendar.months (copy the November one), list each program day under 'events' (date, kind, start, end; 'venue' only if it isn't the usual room), and the render script rebuilds the calendar, the weekly summary, the hero 'Times', the Help assistant's schedule answers and the Event structured data. 'status' for activities: 'regular', 'project' (time-limited workshop series), 'event' (one-off or annual). 'icon' values are sprite ids (#a-...) in public/index.html; icons are decorative.",
+  "_readme": "Edit this file to update the monthly calendar, activities, milestones, collaborators, sponsors and FAQ, then run: node scripts/render-content.mjs. Text fields may contain simple HTML (<a>, <strong>, <em>). Only add facts with a source or confirmed by the owner. NEW MONTH: add an object to calendar.months (copy the November one), list each program day under 'events' (date, kind, start, end; 'venue' only if it isn't the usual room), and the render script rebuilds the calendar, the weekly summary, the hero 'Times', the Help assistant's schedule answers and the Event structured data. 'status' for activities: 'regular', 'project' (time-limited workshop series), 'event' (one-off or annual). 'icon' values are sprite ids (#a-...) in public/index.html; icons are decorative. 'partners' is the logo grid in Our story so far: run scripts/optimize-logos.mjs on the logo, then add its name, base, w and h here (a logo shows only once its files exist). Still to come: GHSI (logo not supplied yet).",
   "activityGroups": [
     {
       "id": "creative",
@@ -102,7 +102,7 @@
         {
           "name": "Carefirst tea party",
           "icon": "a-teacup",
-          "desc": "A tea party hosted by the Carefirst team for Island Breeze members.",
+          "desc": "A tea party hosted by the Carefirst team for Island Breeze Seniors members.",
           "status": "event",
           "note": "July 2026"
         },
@@ -119,7 +119,7 @@
   "featuredProject": {
     "title": "Cultural Arts for Holistic Healing of Mind, Body and Spirit",
     "when": "2026",
-    "text": "A workshop series for seniors in South Markham, facilitated by Island Breeze with ACSA Community Services and supported by United Way Greater Toronto. From January to July, members drummed, wrote, danced, sculpted and celebrated together.",
+    "text": "A workshop series for seniors in South Markham, facilitated by Island Breeze Seniors with ACSA Community Services and supported by United Way Greater Toronto. From January to July, members drummed, wrote, danced, sculpted and celebrated together.",
     "timeline": [
       {
         "month": "Jan",
@@ -182,7 +182,7 @@
   "faq": [
     {
       "q": "Who can join?",
-      "a": "Island Breeze describes its programs as serving adults aged 55 and older in Markham. If you're not sure whether a program is right for you or someone you care for, call <a class=\"tel-link\" href=\"tel:+14163197763\">416-319-7763</a> or email <a class=\"mail-link\" href=\"mailto:islandbreezeseniors@gmail.com\">islandbreezeseniors@<wbr>gmail.com</a>."
+      "a": "Island Breeze Seniors describes its programs as serving adults aged 55 and older in Markham. If you're not sure whether a program is right for you or someone you care for, call <a class=\"tel-link\" href=\"tel:+14163197763\">416-319-7763</a> or email <a class=\"mail-link\" href=\"mailto:islandbreezeseniors@gmail.com\">islandbreezeseniors@<wbr>gmail.com</a>."
     },
     {
       "q": "How do I register?",
@@ -190,7 +190,7 @@
     },
     {
       "q": "Where are programs held?",
-      "a": "In the Amenity Room at Hagerman Corners Community Homes, 4460 14th Avenue, Markham. Some events meet elsewhere (for example, Seniors Circle on November 18 is at Milliken Church, 3 Clayton Drive), and the calendar always shows the location. <a href=\"https://www.google.com/maps/dir/?api=1&amp;destination=4460+14th+Avenue%2C+Markham%2C+ON\" target=\"_blank\" rel=\"noopener\">Get directions<span class=\"visually-hidden\"> (opens Google Maps in a new tab)</span></a>."
+      "a": "In the Amenity Room at Hagerman Corners Community Homes, 4460 14th Avenue, Markham. Some events meet elsewhere (for example, the Seniors Circle Potluck on December 9 is at 3 Clayton Drive), and the calendar always shows the location. <a href=\"https://www.google.com/maps/dir/?api=1&amp;destination=4460+14th+Avenue%2C+Markham%2C+ON\" target=\"_blank\" rel=\"noopener\">Get directions<span class=\"visually-hidden\"> (opens Google Maps in a new tab)</span></a>."
     },
     {
       "q": "What does it cost?",
@@ -209,8 +209,8 @@
       "a": "Please call <a class=\"tel-link\" href=\"tel:+14163197763\">416-319-7763</a> or email <a class=\"mail-link\" href=\"mailto:islandbreezeseniors@gmail.com\">islandbreezeseniors@<wbr>gmail.com</a> before your visit so we can talk through access, mobility needs and how you'll get there."
     },
     {
-      "q": "Who runs Island Breeze?",
-      "a": "Island Breeze was founded by Charmaine. It&rsquo;s a not-for-profit run by a volunteer board, with the help of volunteers and community facilitators. For program information, call Charmaine at <a class=\"tel-link\" href=\"tel:+14163197763\">416-319-7763</a> or email <a class=\"mail-link\" href=\"mailto:islandbreezeseniors@gmail.com\">islandbreezeseniors@<wbr>gmail.com</a>."
+      "q": "Who runs Island Breeze Seniors?",
+      "a": "Island Breeze Seniors was founded by Charmaine. It&rsquo;s a not-for-profit run by a volunteer board, with the help of volunteers and community facilitators. For program information, call Charmaine at <a class=\"tel-link\" href=\"tel:+14163197763\">416-319-7763</a> or email <a class=\"mail-link\" href=\"mailto:islandbreezeseniors@gmail.com\">islandbreezeseniors@<wbr>gmail.com</a>."
     }
   ],
   "milestones": [
@@ -227,7 +227,7 @@
     {
       "date": "2025",
       "title": "Part of Carefirst's partner network",
-      "text": "Carefirst Seniors and Community Services Association listed Island Breeze among its social care and community support partners in presentations in January and July 2025."
+      "text": "Carefirst Seniors and Community Services Association listed Island Breeze Seniors among its social care and community support partners in presentations in January and July 2025."
     },
     {
       "date": "2026",
@@ -237,13 +237,13 @@
     {
       "date": "November 2026",
       "title": "Weekly programs at Hagerman Corners",
-      "text": "Exercise Class on Mondays and Chair Yoga on Tuesdays in the Amenity Room, with a special event most Wednesdays: a pancake breakfast, a Price Is Right game, Seniors Circle and bingo."
+      "text": "Exercise Class every Monday except statutory holidays, and Chair Yoga on Tuesdays, in the Amenity Room, with a special event most Wednesdays: a pancake breakfast, a Price Is Right game, Seniors Circle and bingo."
     }
   ],
   "collaborators": [
     {
       "name": "Carefirst Seniors and Community Services Association",
-      "text": "Includes Island Breeze in its partner network (since 2022) and hosted a tea party for our members in 2026.",
+      "text": "Includes Island Breeze Seniors in its partner network (since 2022) and hosted a tea party for our members in 2026.",
       "source": null
     },
     {
@@ -275,21 +275,21 @@
     }
   ],
   "photos": {
-    "_note": "Consented photos of Island Breeze members, supplied by the owner (October 2026). Files: public/img/<base>-{800,1280}.{webp,jpg}, made with scripts/optimize-images.mjs. A photo appears only once its files exist. 'w'/'h' are the image's proportions; 'pos' is an optional CSS object-position for cropped slots. 'group-wide' is a 16:9 crop of the group photo, made at full resolution from photo-group-1280.",
+    "_note": "Consented photos of Island Breeze Seniors members, supplied by the owner (October 2026). Files: public/img/<base>-{800,1280}.{webp,jpg}, made with scripts/optimize-images.mjs. A photo appears only once its files exist. 'w'/'h' are the image's proportions; 'pos' is an optional CSS object-position for cropped slots. 'group-wide' is a 16:9 crop of the group photo, made at full resolution from photo-group-1280.",
     "group": {
       "base": "photo-group",
       "w": 800,
       "h": 1066,
       "pos": "50% 60%",
-      "alt": "About thirty Island Breeze members and volunteers, many in matching white T-shirts, posing together for a group photo in a bright community room.",
-      "caption": "Our Island Breeze family"
+      "alt": "About thirty Island Breeze Seniors members and volunteers, many in matching white T-shirts, posing together for a group photo in a bright community room.",
+      "caption": "Our Island Breeze Seniors family"
     },
     "group-wide": {
       "base": "photo-group-wide",
       "w": 1280,
       "h": 720,
-      "alt": "About thirty Island Breeze members and volunteers, most in matching white Island Breeze T-shirts, gathered for a group photo in a bright community room. Some sit in the front row, two people in black T-shirts kneel at the front, and one member sits in a power wheelchair.",
-      "caption": "Our Island Breeze family"
+      "alt": "About thirty Island Breeze Seniors members and volunteers, most in matching white Island Breeze Seniors T-shirts, gathered for a group photo in a bright community room. Some sit in the front row, two people in black T-shirts kneel at the front, and one member sits in a power wheelchair.",
+      "caption": "Our Island Breeze Seniors family"
     },
     "celebration": {
       "base": "photo-celebration",
@@ -379,10 +379,10 @@
     "name": "Charmaine",
     "role": "Founder",
     "phone": "416-319-7763",
-    "_source": "Owner/site builder, Nov 2026 (name and role). The November 2026 calendar says: Contact Charmaine for information, 416-319-7763."
+    "_source": "Owner/site builder, Nov 2026 (name and role). The December 2026 calendar says: Contact Charmaine for information, 416-319-7763."
   },
   "calendar": {
-    "_note": "From the program calendar flyer supplied by Island Breeze (November 2026: public/calendar/november-2026.pdf). Times are 24-hour. Days not listed have no program. Toronto time (EST, UTC-5, in November).",
+    "_note": "From the program calendar and flyer supplied by Island Breeze Seniors (December 2026: public/calendar/december-2026.pdf and public/img/flyer-december-2026-*). Times are 24-hour. Days not listed have no program. Toronto time (EST, UTC-5, until March 14, 2027). 'mondayRule' is shown wherever the weekly schedule is described. 'kinds' marked weekly are shown as 'Every Monday' even in a short month. 'extraEvents' are leftovers from a month that is no longer posted: they show as a one-line note above the calendar until their date passes.",
     "timezone": "-05:00",
     "defaultVenue": "hagerman",
     "venues": {
@@ -403,6 +403,15 @@
         "region": "ON",
         "postal": "",
         "map": "https://www.google.com/maps/dir/?api=1&destination=3+Clayton+Drive%2C+Markham%2C+ON"
+      },
+      "mandarin": {
+        "name": "Mandarin Restaurant",
+        "room": "",
+        "street": "88 Copper Creek Drive",
+        "city": "Markham",
+        "region": "ON",
+        "postal": "",
+        "map": "https://www.google.com/maps/dir/?api=1&destination=88+Copper+Creek+Drive%2C+Markham%2C+ON"
       }
     },
     "kinds": {
@@ -410,13 +419,15 @@
         "name": "Exercise Class",
         "icon": "a-exercise",
         "accent": "palm",
-        "desc": "A group exercise class to keep moving together."
+        "desc": "A group exercise class to keep moving together. Every Monday except statutory holidays.",
+        "weekly": true
       },
       "chair-yoga": {
         "name": "Chair Yoga",
         "icon": "a-chair-yoga",
         "accent": "ocean",
-        "desc": "Yoga done seated or with the support of a chair."
+        "desc": "Yoga done seated or with the support of a chair.",
+        "weekly": true
       },
       "pancake": {
         "name": "Pancake Breakfast",
@@ -441,102 +452,169 @@
         "icon": "a-bingo",
         "accent": "sunset",
         "desc": "Bingo with friends."
+      },
+      "game-day": {
+        "name": "Game Day",
+        "icon": "a-domino",
+        "accent": "sunset",
+        "desc": "Games with friends: Senior Friendly Feud."
+      },
+      "potluck": {
+        "name": "Seniors Circle Potluck",
+        "icon": "a-circle",
+        "accent": "pink",
+        "desc": "A Seniors Circle potluck. Note the different location: 3 Clayton Drive, Markham."
+      },
+      "christmas-lunch": {
+        "name": "Seniors Christmas Lunch",
+        "icon": "a-dinner",
+        "accent": "sunset",
+        "desc": "Christmas lunch together at Mandarin Restaurant. Each person pays for their own meal: $22.39 plus tax."
       }
     },
     "months": [
       {
-        "id": "2026-11",
-        "title": "November 2026",
-        "pdf": "calendar/november-2026.pdf",
+        "id": "2026-12",
+        "title": "December 2026",
+        "pdf": "calendar/december-2026.pdf",
+        "flyer": {
+          "base": "flyer-december-2026",
+          "w": 1199,
+          "h": 1312,
+          "alt": "Island Breeze Seniors Day Program December 2026 flyer. It lists the December programs shown in the calendar above, the Seniors Christmas Lunch at Mandarin Restaurant on Wednesday, December 16, and the holiday closure from December 17 to 31."
+        },
+        "closed": {
+          "from": "2026-12-17",
+          "to": "2026-12-31",
+          "label": "Closed for the holidays",
+          "returns": "2027-01-04"
+        },
         "events": [
           {
-            "date": "2026-11-02",
-            "kind": "exercise",
-            "start": "14:00",
-            "end": "15:00"
-          },
-          {
-            "date": "2026-11-03",
+            "date": "2026-12-01",
             "kind": "chair-yoga",
             "start": "13:00",
             "end": "14:00"
           },
           {
-            "date": "2026-11-04",
-            "kind": "pancake",
-            "start": "10:00",
-            "end": "12:00"
-          },
-          {
-            "date": "2026-11-09",
-            "kind": "exercise",
-            "start": "14:00",
-            "end": "15:00"
-          },
-          {
-            "date": "2026-11-10",
-            "kind": "chair-yoga",
-            "start": "13:00",
-            "end": "14:00"
-          },
-          {
-            "date": "2026-11-11",
-            "kind": "price-is-right",
+            "date": "2026-12-02",
+            "kind": "game-day",
             "start": "11:00",
             "end": "13:00"
           },
           {
-            "date": "2026-11-16",
+            "date": "2026-12-07",
             "kind": "exercise",
             "start": "14:00",
             "end": "15:00"
           },
           {
-            "date": "2026-11-17",
+            "date": "2026-12-08",
             "kind": "chair-yoga",
             "start": "13:00",
             "end": "14:00"
           },
           {
-            "date": "2026-11-18",
-            "kind": "seniors-circle",
+            "date": "2026-12-09",
+            "kind": "potluck",
             "start": "13:00",
             "end": "15:00",
             "venue": "milliken"
           },
           {
-            "date": "2026-11-23",
+            "date": "2026-12-14",
             "kind": "exercise",
             "start": "14:00",
             "end": "15:00"
           },
           {
-            "date": "2026-11-24",
+            "date": "2026-12-15",
             "kind": "chair-yoga",
             "start": "13:00",
             "end": "14:00"
           },
           {
-            "date": "2026-11-25",
-            "kind": "bingo",
-            "start": "11:00",
-            "end": "12:45"
-          },
-          {
-            "date": "2026-11-30",
-            "kind": "exercise",
-            "start": "14:00",
-            "end": "15:00"
+            "date": "2026-12-16",
+            "kind": "christmas-lunch",
+            "start": "12:00",
+            "end": "14:30",
+            "venue": "mandarin",
+            "note": "Each person pays for their own meal: $22.39 plus tax."
           }
         ],
-        "observances": [
-          {
-            "date": "2026-11-11",
-            "name": "Remembrance Day",
-            "icon": "a-poppy"
-          }
-        ]
+        "observances": []
+      }
+    ],
+    "mondayRule": "There are programs every Monday except statutory holidays (no program on a Monday that falls on a statutory holiday).",
+    "extraEvents": [
+      {
+        "date": "2026-11-30",
+        "kind": "exercise",
+        "start": "14:00",
+        "end": "15:00"
       }
     ]
-  }
+  },
+  "partners": [
+    {
+      "name": "ACSA Community Services",
+      "base": "acsa",
+      "w": 286,
+      "h": 134
+    },
+    {
+      "name": "Blessed Ways of Life",
+      "base": "blessed-ways-of-life",
+      "w": 176,
+      "h": 107
+    },
+    {
+      "name": "Carefirst Seniors and Community Services Association",
+      "base": "carefirst",
+      "w": 129,
+      "h": 200
+    },
+    {
+      "name": "Holistic Vibrancy",
+      "base": "holistic-vibrancy",
+      "w": 400,
+      "h": 134
+    },
+    {
+      "name": "York Region",
+      "base": "york-region",
+      "w": 400,
+      "h": 147
+    },
+    {
+      "name": "Markham African Caribbean Canadian Association (MACCA)",
+      "base": "macca",
+      "w": 183,
+      "h": 200
+    },
+    {
+      "name": "Senior Services Network",
+      "base": "senior-services-network",
+      "w": 191,
+      "h": 77
+    },
+    {
+      "name": "Functional Mind and Body (FMB)",
+      "base": "fmb",
+      "w": 400,
+      "h": 186
+    },
+    {
+      "name": "South Markham Community Action Table",
+      "base": "south-markham",
+      "w": 276,
+      "h": 164
+    },
+    {
+      "name": "United Way Greater Toronto",
+      "base": "united-way",
+      "w": 172,
+      "h": 120
+    }
+  ]
 }
