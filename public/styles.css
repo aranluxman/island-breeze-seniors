@@ -258,9 +258,6 @@ main:focus { outline: none; }
 .mission blockquote p { font-family: "Atkinson Hyperlegible", system-ui, sans-serif; font-weight: 600; font-size: clamp(1.4rem, 1.15rem + 1vw, 1.85rem); line-height: 1.35; color: var(--ocean-900); }
 .mission figcaption { font-weight: 700; color: var(--pink-700); }
 .mission-tag { display: block; margin-top: var(--s-1); font: 700 1.25rem/1.3 "Atkinson Hyperlegible", system-ui, sans-serif; color: var(--accent); }
-.mission-join { margin: var(--s-4) 0 var(--s-5); }
-.mission-join figcaption { margin-bottom: var(--s-1); }
-.mission-join blockquote p { font-size: clamp(1.3rem, 1.1rem + .8vw, 1.6rem); }
 @media (max-width: 860px) { .about-grid { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); } .mission { padding-left: var(--s-5); } }
 
 /* ---------- Story timeline ---------- */
@@ -835,7 +832,7 @@ a.contact-row:hover .contact-value { color: var(--accent); text-decoration: unde
 }
 
 /* ---------- Founder: Charmaine Hugh, and the tribute to her mother ---------- */
-.section-founder { overflow: clip; background: var(--tint); }
+.section-founder { overflow: clip; }
 .founder-grid { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: var(--s-8); align-items: start; }
 .founder-photo { position: relative; isolation: isolate; margin: 0; }
 .founder-palm { position: absolute; z-index: -1; left: -104px; bottom: -4px; width: 190px; height: 254px; --palm-trunk: #7a4e2c; --palm-leaf: #1f7a3a; --palm-nut: #5a3a22; transform: scaleX(-1); }
