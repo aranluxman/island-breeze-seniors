@@ -47,13 +47,13 @@
       "name": "Bingo and Social",
       "icon": "p-bingo",
       "accent": "sunset",
-      "desc": "Bingo and social time with friends."
+      "desc": "Bingo and social time with friends, to welcome everyone back."
     },
     "seniors-feud": {
       "name": "Seniors Feud",
       "icon": "p-feud",
       "accent": "grape",
-      "desc": "A friendly game show-style event."
+      "desc": "A friendly game show-style event with a free smoothie."
     },
     "seniors-circle": {
       "name": "Seniors Circle",
@@ -65,7 +65,7 @@
       "name": "Seniors Workshop: Benefits and Entitlements",
       "icon": "p-benefits",
       "accent": "teal",
-      "desc": "A workshop on benefits and entitlements for seniors."
+      "desc": "A workshop on benefits and entitlements for seniors, presented by Oliver Martin."
     }
   },
   "weekly": "In January: Exercise Class every Monday (2 to 3 p.m.) and Chair Yoga every Tuesday (1 to 2 p.m.), plus a special event on Wednesdays. There are programs every Monday except statutory holidays (no program on a Monday that falls on a statutory holiday).",

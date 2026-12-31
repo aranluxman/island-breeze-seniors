@@ -247,7 +247,7 @@ ${month.closed ? `              <p class="cal-closed">${icon('a-calendar', 'ico'
       return {
         '@type': 'Event',
         name: `${k.name}, Island Breeze Seniors Day Program`,
-        description: `${k.desc}${e.note ? ` ${e.note.replace(/[.!]$/, '')}.` : ''} For adults 55+ in Markham. Contact ${content.owner.name} at ${content.owner.phone}.`,
+        description: `${k.desc} For adults 55+ in Markham. Contact ${content.owner.name} at ${content.owner.phone}.`,
         startDate: `${e.date}T${e.start}:00${cal.timezone}`,
         endDate: `${e.date}T${e.end}:00${cal.timezone}`,
         eventStatus: 'https://schema.org/EventScheduled',

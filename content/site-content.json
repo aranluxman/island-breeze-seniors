@@ -382,7 +382,7 @@
     "_source": "Owner/site builder, Nov 2026 (name and role). The January 2027 calendar says: Contact Charmaine for information, 416-319-7763."
   },
   "calendar": {
-    "_note": "From the program calendar and Program Highlights flyer supplied by Island Breeze Seniors (January 2027). Times are 24-hour. Days not listed have no program. Toronto time (EST, UTC-5, until March 14, 2027). 'mondayRule' is shown wherever the weekly schedule is described. 'kinds' marked weekly are shown as 'Every Monday' even in a short month. 'note' on an event is a short extra line (free smoothie, presenter). 'extraEvents' are leftovers from a month that is no longer posted: they show as a one-line note above the calendar until their date passes.",
+    "_note": "From the program calendar and Program Highlights flyer supplied by Island Breeze Seniors (January 2027). Times are 24-hour. Days not listed have no program. Toronto time (EST, UTC-5, until March 14, 2027). 'mondayRule' is shown wherever the weekly schedule is described. 'kinds' marked weekly are shown as 'Every Monday' even in a short month. 'note' on an event is a short extra line on the calendar (free smoothie, presenter); say it in the kind's 'desc' too, because the chat assistant, Google and Add to my calendar read only 'desc'. 'extraEvents' are leftovers from a month that is no longer posted: they show as a one-line note above the calendar until their date passes.",
     "timezone": "-05:00",
     "defaultVenue": "hagerman",
     "venues": {
@@ -424,13 +424,13 @@
         "name": "Bingo and Social",
         "icon": "p-bingo",
         "accent": "sunset",
-        "desc": "Bingo and social time with friends."
+        "desc": "Bingo and social time with friends, to welcome everyone back."
       },
       "seniors-feud": {
         "name": "Seniors Feud",
         "icon": "p-feud",
         "accent": "grape",
-        "desc": "A friendly game show-style event."
+        "desc": "A friendly game show-style event with a free smoothie."
       },
       "seniors-circle": {
         "name": "Seniors Circle",
@@ -442,7 +442,7 @@
         "name": "Seniors Workshop: Benefits and Entitlements",
         "icon": "p-benefits",
         "accent": "teal",
-        "desc": "A workshop on benefits and entitlements for seniors."
+        "desc": "A workshop on benefits and entitlements for seniors, presented by Oliver Martin."
       }
     },
     "months": [

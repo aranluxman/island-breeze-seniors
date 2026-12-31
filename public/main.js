@@ -597,7 +597,7 @@
       'UID:' + e.date + '-' + e.kind + '@islandbreezeseniors', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z',
       'DTSTART;TZID=America/Toronto:' + stamp(e.date, e.start), 'DTEND;TZID=America/Toronto:' + stamp(e.date, e.end),
       'SUMMARY:' + k.name + ' (Island Breeze Seniors)', 'LOCATION:' + loc,
-      'DESCRIPTION:' + (k.desc + (e.note ? ' ' + e.note.replace(/[.!]$/, '') + '.' : '') + ' Questions? Call ' + data.owner.name + ' at ' + data.owner.phone + '.').replace(/,/g, '\\,'),
+      'DESCRIPTION:' + (k.desc + ' Questions? Call ' + data.owner.name + ' at ' + data.owner.phone + '.').replace(/,/g, '\\,'),
       'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
   }
   function downloadIcs(data, e) {
