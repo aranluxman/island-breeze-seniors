@@ -1,6 +1,6 @@
 # Content checklist (internal — not published)
 
-Last reviewed: 6 November 2026. Everything on the site should trace to a source below or to the owner.
+Last reviewed: 31 December 2026. Everything on the site should trace to a source below or to the owner.
 
 ## Verified and used on the site
 | Claim | Source |
@@ -11,9 +11,10 @@ Last reviewed: 6 November 2026. Everything on the site should trace to a source 
 | Phone 416-319-7763, email islandbreezeseniors@gmail.com | Island Breeze Facebook contact info |
 | Charmaine is the founder and the contact for program information (416-319-7763) | Owner via site builder (Nov 2026); November 2026 calendar flyer ("Contact Charmaine for information") |
 | November 2026 programs: Exercise Class Mondays 2–3 p.m., Chair Yoga Tuesdays 1–2 p.m., Pancake Breakfast (Nov 4), Price Is Right Game (Nov 11), Seniors Circle at Milliken Church, 3 Clayton Dr. (Nov 18), Bingo (Nov 25); programs in the Amenity Room, Hagerman Corners Community Homes | November 2026 Program Calendar flyer supplied by Island Breeze (replaced on the site by December, in git history) |
-| December 2026 programs, Christmas lunch price and address, closure December 17 to 31, return January 4, 2027 | December 2026 Program Calendar (`public/calendar/december-2026.pdf`) and flyer (`public/img/flyer-december-2026-*`) supplied by Island Breeze Seniors |
+| December 2026 programs, Christmas lunch price and address, closure December 17 to 31, return January 4, 2027 | December 2026 Program Calendar and flyer supplied by Island Breeze Seniors (replaced on the site by January, in git history) |
 | Programs every Monday except statutory holidays | Charmaine, via site builder (Nov 2026) |
 | Community partner and sponsor logos | Supplied by the owner (Nov 2026). GHSI logo still to come |
+| January 2027 programs: Exercise Class Mondays 2–3 p.m. (except on a statutory holiday), Chair Yoga Tuesdays 1–2 p.m., Bingo and Social Welcome Back (Jan 6, 11–1), Seniors Feud with a free smoothie (Jan 13, 11–1), Seniors Circle at 3 Clayton Dr. (Jan 20, 1–3), Seniors Workshop: Benefits & Entitlements presented by Oliver Martin (Jan 27, 11–1); programs in the Amenity Room, Hagerman Corners Community Homes | January 2027 Program Calendar (PDF) and "January 2027 Program Highlights" flyer supplied by Island Breeze. The January files give only the address for Seniors Circle; the name "Milliken Church" comes from the November 2026 flyer (same address), kept at the site builder's request |
 | Carefirst lists Island Breeze under "Social Care and Community Support Services — Since 2022" | Carefirst slides in the EYRND OHT Town Hall deck (30 Jan 2025) and HSPN webinar deck (22 Jul 2025) |
 | 2026 "Cultural Arts for Holistic Healing of Mind, Body and Spirit" series, funded by United Way Greater Toronto via South Markham Community Action Grants; Drumming for Wellness (Jan 2026), Healing Grief Through Poetry (Feb 2026); closing luncheon and fashion show (Jul 2026) | Island Breeze Facebook/Instagram posts |
 | Laughter Yoga workshop | Instagram (May 2026 recap of the workshop series) |
@@ -41,7 +42,7 @@ Source links were removed from the hero, the 2026 project and the milestones at 
 - **The Black Health Initiative card was removed** (see below).
 
 ## Unresolved — keep off the site until the owner confirms
-- [x] **Current schedule:** now on the monthly calendar (Nov 2026 flyer). Still open: whether crochet and game night still meet.
+- [x] **Current schedule:** now on the monthly calendar (Jan 2027 flyer). Still open: whether crochet and game night still meet.
 - [x] **Where visitors go:** the Amenity Room at Hagerman Corners Community Homes (Nov 2026 flyer). Still open: which entrance, and whether Unit 314 is a private address (it stays off the site).
 - [ ] **Registration and fees:** process, cost, any waitlist or intake.
 - [ ] **Caregivers:** can they attend with a participant? Any cost?

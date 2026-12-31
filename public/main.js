@@ -597,7 +597,7 @@
       'UID:' + e.date + '-' + e.kind + '@islandbreezeseniors', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z',
       'DTSTART;TZID=America/Toronto:' + stamp(e.date, e.start), 'DTEND;TZID=America/Toronto:' + stamp(e.date, e.end),
       'SUMMARY:' + k.name + ' (Island Breeze Seniors)', 'LOCATION:' + loc,
-      'DESCRIPTION:' + (k.desc + ' Questions? Call ' + data.owner.name + ' at ' + data.owner.phone + '.').replace(/,/g, '\\,'),
+      'DESCRIPTION:' + (k.desc + (e.note ? ' ' + e.note.replace(/[.!]$/, '') + '.' : '') + ' Questions? Call ' + data.owner.name + ' at ' + data.owner.phone + '.').replace(/,/g, '\\,'),
       'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
   }
   function downloadIcs(data, e) {
@@ -631,6 +631,10 @@
     });
     // One-off dates left over from last month disappear once they've passed
     each(calRoot.querySelectorAll('.cal-extra'), function (p) { if (p.getAttribute('data-date') < now.date) p.hidden = true; });
+    each(calRoot.querySelectorAll('.hl[data-date]'), function (li) {
+      var d = li.getAttribute('data-date');
+      if (d < now.date) li.classList.add('is-past');
+    });
     // Phones: weeks that are over fold away behind one button
     each(calRoot.querySelectorAll('.cal-list'), function (list) {
       var past = Array.prototype.filter.call(list.querySelectorAll('.cl-week'), function (w) { return w.getAttribute('data-last') < now.date; });
@@ -677,6 +681,7 @@
           '<div class="nu-body"><p class="nu-label">' + label + '</p>' +
           '<p class="nu-name">' + esc(k.name) + '</p>' +
           '<p class="nu-when"><strong>' + esc(up.when) + '</strong><span class="nu-dot" aria-hidden="true"> &middot; </span><span class="nowrap">' + esc(up.time) + '</span></p>' +
+          (up.note ? '<p class="nu-note">' + esc(up.note) + '</p>' : '') +
           '<p class="nu-where"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>' + esc(venueText(data, up)) + '</p></div>' +
           '<div class="nu-actions">' +
           (window.Blob && window.URL ? '<button class="btn btn-light" type="button" data-ics><svg class="ico" aria-hidden="true"><use href="#a-calendar"/></svg>Add to my calendar</button>' : '') +
@@ -786,10 +791,10 @@
   var KIND_WORDS = {
     'exercise': ['exercise', 'exercise class', 'workout', 'fitness', 'gym', 'work out'],
     'chair-yoga': ['chair yoga', 'yoga'],
-    'pancake': ['pancake', 'breakfast', 'pancake breakfast'],
-    'price-is-right': ['price is right', 'game show', 'guessing game'],
+    'bingo': ['bingo'],
+    'seniors-feud': ['seniors feud', 'feud', 'game show', 'smoothie'],
     'seniors-circle': ['seniors circle', 'circle', 'milliken'],
-    'bingo': ['bingo']
+    'benefits': ['benefits', 'entitlement', 'benefits workshop', 'seniors workshop']
   };
   function kindsIn(words) {
     var found = [];
@@ -821,13 +826,21 @@
         if (out.indexOf(iso) < 0) out.push(iso);
       }
     });
-    // "November 18", "nov 18th", "the 18th"
-    var m = text.toLowerCase().match(/\b(?:november|nov)\.?\s*(\d{1,2})|\b(\d{1,2})(?:st|nd|rd|th)\b|\bthe\s+(\d{1,2})\b/);
-    if (m) { var day = +(m[1] || m[2] || m[3]); if (day >= 1 && day <= 31) out.push(now.date.slice(0, 8) + (day < 10 ? '0' : '') + day); }
+    // "January 20", "jan 20th", "the 20th": a day number that has passed means next month
+    var m = text.toLowerCase().match(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)(?:uary|ruary|ch|il|e|y|ust|t|tember|ober|ember)?\.?\s*(\d{1,2})(?!\d)|\b(\d{1,2})(?:st|nd|rd|th)\b|\bthe\s+(\d{1,2})\b/);
+    if (m) {
+      var day = +(m[2] || m[3] || m[4]), yr = +now.date.slice(0, 4), thisMo = +now.date.slice(5, 7), mo = thisMo;
+      if (m[1]) {
+        mo = MONTHS.map(function (x) { return x.slice(0, 3).toLowerCase(); }).indexOf(m[1]) + 1;
+        if (mo < thisMo) yr++;
+      } else if (day < +now.date.slice(8)) { mo = thisMo % 12 + 1; if (mo === 1) yr++; }
+      var p2 = function (n) { return (n < 10 ? '0' : '') + n; };
+      if (day >= 1 && day <= new Date(Date.UTC(yr, mo, 0)).getUTCDate()) out.push(yr + '-' + p2(mo) + '-' + p2(day));
+    }
     return out.length ? { range: out, label: '' } : null;
   }
   var evLine = function (data, e) {
-    return '<strong>' + esc(data.kinds[e.kind].name) + '</strong>, ' + esc(e.time) + ', ' + esc(venueText(data, e));
+    return '<strong>' + esc(data.kinds[e.kind].name) + '</strong>, ' + esc(e.time) + ', ' + esc(venueText(data, e)) + (e.note ? ' (' + esc(e.note) + ')' : '');
   };
   function answerDays(data, q, now) {
     var events = allEvents(data);
@@ -863,7 +876,7 @@
       }
       var first = list[0];
       var html = '<p><strong>' + esc(kind.name) + '</strong>: ' + esc(kind.desc) + '</p>';
-      if (list.length === 1) html += '<p>Next: <strong>' + (first.date === now.date ? 'today, ' : '') + esc(first.when) + '</strong>, ' + esc(first.time) + ', ' + esc(venueText(data, first)) + '.</p>';
+      if (list.length === 1) html += '<p>Next: <strong>' + (first.date === now.date ? 'today, ' : '') + esc(first.when) + '</strong>, ' + esc(first.time) + ', ' + esc(venueText(data, first)) + '.' + (first.note ? ' ' + esc(first.note.replace(/[.!]$/, '')) + '.' : '') + '</p>';
       else html += '<p>' + esc(first.time) + ', ' + esc(venueText(data, first)) + '. Coming up:</p><ul class="msg-list">' + list.slice(0, 4).map(function (e) { return '<li>' + (e.date === now.date ? '<strong>Today</strong>, ' : '') + esc(e.when) + '</li>'; }).join('') + '</ul>';
       return html;
     }).join('');
@@ -873,7 +886,7 @@
     return '<p>' + esc(data.weekly) + '</p>' + (nx ? '<p>Next up: ' + evLine(data, nx) + ' on <strong>' + (nx.date === now.date ? 'today, ' : '') + esc(nx.when) + '</strong>.</p>' : '<p>That&rsquo;s the end of the posted calendar. Call ' + esc(data.owner.name) + ' at <a href="tel:+14163197763">' + esc(data.owner.phone) + '</a> for what&rsquo;s next.</p>');
   }
   function answerGames(data, now) {
-    var kinds = ['price-is-right', 'bingo'].filter(function (k) { return upcoming(data, now).some(function (e) { return e.kind === k; }); });
+    var kinds = ['bingo', 'seniors-feud'].filter(function (k) { return upcoming(data, now).some(function (e) { return e.kind === k; }); });
     return (kinds.length ? answerKinds(data, kinds, now) : '<p>There are no more games on this month&rsquo;s calendar.</p>') + '<p>Members have also enjoyed game nights with dominoes.</p>';
   }
   var fillTokens = function (html) {
@@ -971,6 +984,7 @@
         if (best.dynamic === 'games') html = answerGames(calData, now);
         else if (best.dynamic === 'today') html = answerDays(calData, { range: [now.date], label: '' }, now);
         else if (best.dynamic === 'weekend') html = answerDays(calData, daysIn('weekend', ['weekend'], now), now);
+        else if (best.dynamic.indexOf('kind:') === 0 && calData.kinds[best.dynamic.slice(5)]) html = answerKinds(calData, [best.dynamic.slice(5)], now);
         else html = answerSchedule(calData, now);
         opts.calendar = true;
       }

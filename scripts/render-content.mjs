@@ -46,6 +46,8 @@ const venueLine = (v) => [v.room, v.name].filter(Boolean).join(', ');
 const venueFull = (v) => [v.room, v.name, v.street + ', ' + v.city].filter(Boolean).join(', ');
 const longDate = (s) => { const d = parseDate(s); return `${DAYS[d.wd]}, ${MONTHS[d.m - 1]} ${d.d}`; };
 const kindOf = (e) => cal.kinds[e.kind];
+// Optional extra line on one event ("Free smoothie", "Presented by ..."), with an optional picture
+const noteHtml = (e, cls, tag = 'span') => (e.note ? `<${tag} class="${cls}">${e.noteIcon ? icon(e.noteIcon) : ''}${esc(e.note)}</${tag}>` : '');
 // The month to feature: the first one that hasn't ended yet, else the latest.
 const today = new Date().toISOString().slice(0, 10);
 const featured = cal.months.find((m) => m.events.some((e) => e.date >= today)) || cal.months[cal.months.length - 1];
@@ -134,20 +136,20 @@ const blocks = {
     month.events.forEach((e) => (byDate[e.date] = byDate[e.date] || []).push(e));
     const obs = {};
     (month.observances || []).forEach((o) => (obs[o.date] = o));
-    // Days of the week that have programs get wider columns
+    // Days of the week that have programs get wider columns; days with special events (longer text) the widest
     const busy = new Set(month.events.map((e) => parseDate(e.date).wd));
-    const weights = DAYS.map((_, i) => (busy.has(i) ? 1.7 : 0.75));
+    const weights = DAYS.map((_, i) => (r.specialDays.includes(i) ? 2 : busy.has(i) ? 1.72 : 0.79));
     const total = weights.reduce((a, b) => a + b, 0);
     const evHtml = (e) => {
       const k = kindOf(e), v = venueOf(e), away = e.venue && e.venue !== cal.defaultVenue;
-      return `<div class="ev" data-accent="${k.accent}">${icon(k.icon, 'ev-ico')}<span class="ev-name">${esc(k.name)}</span><span class="ev-time">${timeHtml(e.start, e.end)}</span>${away ? `<span class="ev-where">${icon('i-pin', 'ico')}${esc(v.name)}, ${esc(v.street.replace('Drive', 'Dr.'))}</span>` : ''}${e.note ? `<span class="ev-note">${esc(e.note)}</span>` : ''}</div>`;
+      return `<div class="ev" data-accent="${k.accent}">${icon(k.icon, 'ev-ico')}<div class="ev-text"><span class="ev-name">${esc(k.name)}</span><span class="ev-time">${timeHtml(e.start, e.end)}</span>${noteHtml(e, 'ev-note')}${away ? `<span class="ev-where">${icon('i-pin', 'ico')}<span>${esc(v.name)}, <span class="nowrap">${esc(v.street)}</span></span></span>` : ''}</div></div>`;
     };
     const cells = [];
     for (let i = 0; i < first; i++) cells.push('<td class="out"></td>');
     for (let d = 1; d <= daysIn; d++) {
       const date = ymd(y, m, d), list = byDate[date] || [], o = obs[date];
       const wd = parseDate(date).wd;
-      cells.push(`<td class="day${list.length ? ' has' : ''}" data-date="${date}"><span class="d-num"><span class="visually-hidden">${DAYS[wd]}, ${MONTHS[m - 1]} </span>${d}</span>${o ? `<div class="obs">${icon(o.icon, 'obs-ico')}${esc(o.name)}</div>` : ''}${list.map(evHtml).join('')}${!list.length ? (closedOn(month, date) ? '<span class="closed-tag">Closed</span>' : '<span class="visually-hidden">No program</span>') : ''}</td>`);
+      cells.push(`<td class="day${list.length ? ' has' : ''}" data-date="${date}"><span class="d-num"><span class="visually-hidden">${DAYS[wd]}, ${MONTHS[m - 1]} </span>${d}</span>${o ? `<div class="obs">${icon(o.icon, 'obs-ico')}${esc(o.name)}</div>` : ''}${list.map(evHtml).join('')}${!list.length ? (closedOn(month, date) ? '<span class="closed-tag">Closed</span>' : '<span class="d-none">No program</span>') : ''}</td>`);
     }
     while (cells.length % 7) cells.push('<td class="out"></td>');
     const rows = [];
@@ -173,39 +175,57 @@ const blocks = {
                     <div class="cl-body">
                       <h5 class="cl-name">${icon(k.icon, 'cl-ico')}<span><span class="visually-hidden">${DAYS[d.wd]}, ${MONTHS[m - 1]} ${d.d}: </span>${esc(k.name)}</span></h5>
                       <p class="cl-time">${icon('i-clock', 'ico')}<span>${timeHtml(e.start, e.end)}</span></p>
+                      ${noteHtml(e, 'cl-note', 'p')}
                       <p class="cl-where${e.venue && e.venue !== cal.defaultVenue ? ' cl-away' : ''}">${icon('i-pin', 'ico')}<span>${e.venue && e.venue !== cal.defaultVenue ? `${esc(venueLine(v))}, ${esc(v.street)}` : esc(v.room || v.name)}</span></p>${o ? `
-                      <p class="cl-obs">${icon(o.icon, 'ico')}${esc(o.name)}</p>` : ''}${e.note ? `
-                      <p class="cl-note">${esc(e.note)}</p>` : ''}
+                      <p class="cl-obs">${icon(o.icon, 'ico')}${esc(o.name)}</p>` : ''}
                     </div>
                   </li>`;
                 }).join('')}
                 </ol>
               </section>`).join('');
     const home = cal.venues[cal.defaultVenue];
+    const special = [...r.special].sort((a, b) => (a.date < b.date ? -1 : 1));
     const kindsUsed = [...new Set(month.events.map((e) => e.kind))];
     return `
           <div class="cal${month === featured ? ' is-featured' : ''}" data-month="${month.id}">
-            <ul class="weekly reveal" role="list" aria-label="Every week in ${esc(month.title.split(' ')[0])}">${r.regular.map((x) => `
-              <li class="wk" data-accent="${kindOf(x.e).accent}"><span class="wk-icon">${icon(kindOf(x.e).icon)}</span><span class="wk-text"><span class="wk-day">Every ${DAYS[x.wd]}</span><strong class="wk-name">${esc(kindOf(x.e).name)}</strong><span class="wk-time">${timeRange(x.e.start, x.e.end)}</span>${x.wd === 1 && cal.mondayRule ? '<span class="wk-note">Except statutory holidays</span>' : ''}</span></li>`).join('')}${r.special.length ? `
-              <li class="wk" data-accent="sunset"><span class="wk-icon">${icon('a-celebrate')}</span><span class="wk-text"><span class="wk-day">${r.specialDays.length === 1 ? `${DAYS[r.specialDays[0]]}s` : 'Through the month'}</span><strong class="wk-name">Special events</strong><span class="wk-time">${r.special.map((e) => esc(kindOf(e).name)).join(', ')}</span></span></li>` : ''}
+            <h3 class="hl-title">Every week</h3>
+            <ul class="weekly reveal" role="list">${r.regular.map((x) => `
+              <li class="wk" data-accent="${kindOf(x.e).accent}"><span class="wk-icon">${icon(kindOf(x.e).icon)}</span><span class="wk-text"><span class="wk-day">Every ${DAYS[x.wd]}</span><strong class="wk-name">${esc(kindOf(x.e).name)}</strong><span class="wk-time">${timeRange(x.e.start, x.e.end)}</span>${x.wd === 1 && cal.mondayRule ? '<span class="wk-note">Except statutory holidays</span>' : ''}</span></li>`).join('')}
             </ul>${cal.mondayRule ? `
-            <p class="cal-rule reveal">${icon('a-calendar', 'ico')}<span><strong>Monday programs:</strong> ${esc(cal.mondayRule)}</span></p>` : ''}
+            <p class="cal-rule reveal">${icon('a-calendar', 'ico')}<span><strong>Monday programs:</strong> ${esc(cal.mondayRule)}</span></p>` : ''}${special.length ? `
+            <h3 class="hl-title">${r.specialDays.length === 1 ? `${DAYS[r.specialDays[0]]} programs` : 'Special events'}</h3>
+            <ul class="highlights reveal" role="list">${special.map((e) => {
+              const d = parseDate(e.date), k = kindOf(e), v = venueOf(e), away = e.venue && e.venue !== cal.defaultVenue;
+              return `
+              <li class="hl" data-date="${e.date}" data-accent="${k.accent}">
+                <p class="hl-date"><span class="visually-hidden">${longDate(e.date)}</span><span aria-hidden="true">${MONTHS[d.m - 1].slice(0, 3)}</span><strong aria-hidden="true">${d.d}</strong></p>
+                <div class="hl-body">
+                  <h4 class="hl-name">${esc(k.name)}</h4>
+                  <p class="hl-time">${timeHtml(e.start, e.end)}</p>
+                  ${noteHtml(e, 'hl-note', 'p')}${away ? `
+                  <p class="hl-where">${icon('i-pin', 'ico')}<span>${esc(venueLine(v))}, ${esc(v.street)}, ${esc(v.city)}</span></p>` : ''}
+                </div>
+                <span class="hl-icon">${icon(k.icon)}</span>
+              </li>`;
+            }).join('')}
+            </ul>` : ''}
             <div class="cal-card reveal">
               <div class="cal-head">
                 <svg class="cal-palms" viewBox="0 0 400 160" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false"><use href="#palm" x="268" y="-6" width="120" height="170"/><g transform="translate(722 0) scale(-1 1)"><use href="#palm" x="318" y="30" width="86" height="132"/></g></svg>
+                <img class="cal-logo" src="logo-400.webp" alt="" width="400" height="203">
                 <div class="cal-head-text">
-                  <h3 class="cal-title">${esc(month.title)}</h3>
+                  <h3 class="cal-title">${esc(month.title)}<span class="print-only"> Program Calendar</span></h3>
                   <p class="cal-sub">${icon('i-pin', 'ico')}<span>Program location: ${esc(`${home.name}, ${home.street.replace(/ Avenue$/, ' Ave')}, ${home.city}, ${home.region} (${home.room})`)}</span></p>
                 </div>
                 <div class="cal-actions">
                   <button class="btn btn-light cal-print" type="button" hidden>${icon('a-print', 'ico')}Print calendar</button>${month.pdf ? `
-                  <a class="btn btn-light" href="${esc(month.pdf)}" download>${icon('a-download', 'ico')}Download PDF calendar</a>` : ''}
+                  <a class="btn btn-light" href="${esc(month.pdf)}" download="Island-Breeze-Seniors-Calendar-${esc(month.title.replace(' ', '-'))}.pdf">${icon('a-download', 'ico')}Download PDF calendar</a>` : ''}
                 </div>
               </div>
-              <ul class="cal-legend" role="list" aria-label="Key">${kindsUsed.map((k) => `<li data-accent="${cal.kinds[k].accent}">${icon(cal.kinds[k].icon)}${esc(cal.kinds[k].name)}</li>`).join('')}<li class="lg-none"><span class="lg-swatch"></span>No program</li></ul>
+              <ul class="cal-legend" role="list" aria-label="Key">${kindsUsed.map((k) => `<li data-accent="${cal.kinds[k].accent}">${icon(cal.kinds[k].icon)}${esc(cal.kinds[k].name)}</li>`).join('')}</ul>
               <table class="cal-grid">
                 <caption class="visually-hidden">${esc(month.title)} program calendar. Days without a program are shaded.</caption>
-                <colgroup>${weights.map((w) => `<col style="width:${(w / total * 100).toFixed(2)}%">`).join('')}</colgroup>
+                <colgroup>${weights.map((w, i) => `<col class="${r.specialDays.includes(i) ? 'c-special' : busy.has(i) ? 'c-busy' : 'c-quiet'}" style="width:${(w / total * 100).toFixed(2)}%">`).join('')}</colgroup>
                 <thead><tr>${DAYS.map((d, i) => `<th scope="col"${busy.has(i) ? ' class="busy"' : ''}><span class="th-long">${d}</span><span class="th-short" aria-hidden="true">${d.slice(0, 3)}</span></th>`).join('')}</tr></thead>
                 <tbody>${rows.join('')}
                 </tbody>
@@ -214,7 +234,7 @@ const blocks = {
                 <div class="cl-earlier" hidden><button class="btn btn-ghost cl-toggle" type="button" aria-expanded="false">${icon('i-chevron', 'ico')}<span>Show earlier dates</span></button></div>${list}
               </div>
 ${month.closed ? `              <p class="cal-closed">${icon('a-calendar', 'ico')}<span><strong>${esc(month.closed.label)}:</strong> ${esc(dateSpan(month.closed.from, month.closed.to))}.${month.closed.returns ? ` Programs return <strong>${esc(longDate(month.closed.returns))}, ${parseDate(month.closed.returns).y}</strong>.` : ''}</span></p>
-` : ''}              <p class="cal-foot">Programs are facilitated by Island Breeze Seniors. No program on shaded days. For information, contact ${esc(content.owner.name)} at <a class="tel-link" href="tel:+14163197763">${esc(content.owner.phone)}</a>.</p>
+` : ''}              <p class="cal-foot">Programs are facilitated by Island Breeze Seniors. No program on shaded days. For information, contact ${esc(content.owner.name)} at <a class="tel-link" href="tel:+14163197763">${esc(content.owner.phone)}</a><span class="print-only"> or islandbreezeseniors@gmail.com</span>.</p>
             </div>${flyer(month)}
           </div>`;
   }).join('') + '\n        ',
@@ -227,7 +247,7 @@ ${month.closed ? `              <p class="cal-closed">${icon('a-calendar', 'ico'
       return {
         '@type': 'Event',
         name: `${k.name}, Island Breeze Seniors Day Program`,
-        description: `${k.desc} For adults 55+ in Markham. Contact ${content.owner.name} at ${content.owner.phone}.`,
+        description: `${k.desc}${e.note ? ` ${e.note.replace(/[.!]$/, '')}.` : ''} For adults 55+ in Markham. Contact ${content.owner.name} at ${content.owner.phone}.`,
         startDate: `${e.date}T${e.start}:00${cal.timezone}`,
         endDate: `${e.date}T${e.end}:00${cal.timezone}`,
         eventStatus: 'https://schema.org/EventScheduled',
@@ -241,6 +261,8 @@ ${month.closed ? `              <p class="cal-closed">${icon('a-calendar', 'ico'
     });
     return '\n  <script type="application/ld+json">\n  ' + JSON.stringify({ '@context': 'https://schema.org', '@graph': events }, null, 2).replace(/\n/g, '\n  ') + '\n  </script>\n  ';
   },
+
+  'cal-heading': () => `What&rsquo;s on in ${esc(featured.title.split(' ')[0])}`,
 
   'hero-times': () => {
     const r = rhythm(featured);
