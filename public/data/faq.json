@@ -125,10 +125,6 @@
   "milikin": "milliken",
   "millikin": "milliken",
   "milican": "milliken",
-  "rememberance": "remembrance",
-  "remembrence": "remembrance",
-  "remberance": "remembrance",
-  "rememberence": "remembrance",
   "poppies": "poppy",
   "adress": "address",
   "addres": "address",
@@ -312,7 +308,22 @@
   "facebok": "facebook",
   "facebk": "facebook",
   "instagramm": "instagram",
-  "instgram": "instagram"
+  "instgram": "instagram",
+  "senior feud": "seniors feud",
+  "family feud": "seniors feud",
+  "family fued": "seniors feud",
+  "fued": "feud",
+  "feude": "feud",
+  "smoothy": "smoothie",
+  "smoothies": "smoothie",
+  "entitelment": "entitlement",
+  "benifits": "benefits",
+  "benefit": "benefits",
+  "benifit": "benefits",
+  "jan": "january",
+  "feb": "february",
+  "newyear": "new year",
+  "newyears": "new years"
  },
  "entries": [
   {
@@ -346,7 +357,10 @@
     "coming up",
     "next",
     "this month",
-    "month"
+    "month",
+    "january",
+    "this january",
+    "2027"
    ],
    "answer": "",
    "dynamic": "schedule",
@@ -392,13 +406,12 @@
    "id": "next-month",
    "q": "When is next month's calendar out?",
    "keywords": [
-    "december",
+    "february",
     "next month",
     "new calendar",
-    "january",
-    "2027",
-    "christmas schedule",
-    "holiday schedule"
+    "holiday schedule",
+    "february calendar",
+    "next calendar"
    ],
    "answer": "Each month&rsquo;s calendar is posted here once it&rsquo;s ready. Right now I have {{months}}. For dates after that, please call Charmaine at <a href=\"tel:+14163197763\">416-319-7763</a> or email <a href=\"mailto:islandbreezeseniors@gmail.com\">islandbreezeseniors@<wbr>gmail.com</a> and we&rsquo;ll be happy to help.",
    "show": [
@@ -445,7 +458,7 @@
     "14th ave",
     "fourteenth"
    ],
-   "answer": "Programs are held in the <strong>Amenity Room</strong> at <strong>Hagerman Corners Community Homes, 4460 14th Avenue, Markham, ON</strong>. Some events meet somewhere else: the <strong>Seniors Circle Potluck</strong> on December 9 is at <strong>3 Clayton Drive</strong>, and the <strong>Seniors Christmas Lunch</strong> on December 16 is at <strong>Mandarin Restaurant, 88 Copper Creek Drive</strong>. The calendar always shows the place. <a href=\"https://www.google.com/maps/dir/?api=1&amp;destination=4460+14th+Avenue%2C+Markham%2C+ON\" target=\"_blank\" rel=\"noopener\">Get directions in Google Maps</a>.",
+   "answer": "Programs are held in the <strong>Amenity Room</strong> at <strong>Hagerman Corners Community Homes, 4460 14th Avenue, Markham, ON</strong>. Some events meet somewhere else: <strong>Seniors Circle</strong> is at <strong>Milliken Church, 3 Clayton Drive</strong>. The calendar always shows the place. <a href=\"https://www.google.com/maps/dir/?api=1&amp;destination=4460+14th+Avenue%2C+Markham%2C+ON\" target=\"_blank\" rel=\"noopener\">Get directions in Google Maps</a>.",
    "show": [
     "directions",
     "calendar"
@@ -603,7 +616,10 @@
     "clayton drive",
     "clayton dr"
    ],
-   "answer": "The Seniors Circle Potluck on <strong>Wednesday, December 9, 1:00 to 3:00 p.m.</strong> meets at <strong>Milliken Church, 3 Clayton Drive, Markham</strong>, not at Hagerman Corners. Here are <a href=\"https://www.google.com/maps/dir/?api=1&amp;destination=3+Clayton+Drive%2C+Markham%2C+ON\" target=\"_blank\" rel=\"noopener\">directions to Milliken Church</a>."
+   "answer": "<strong>Seniors Circle</strong> meets at <strong>Milliken Church, 3 Clayton Drive, Markham</strong>, not at Hagerman Corners. Here are <a href=\"https://www.google.com/maps/dir/?api=1&amp;destination=3+Clayton+Drive%2C+Markham%2C+ON\" target=\"_blank\" rel=\"noopener\">directions to Milliken Church</a>.",
+   "show": [
+    "calendar"
+   ]
   },
   {
    "id": "owner",
@@ -757,7 +773,7 @@
     "describe",
     "tell me about"
    ],
-   "answer": "Island Breeze Seniors Day Program is a <strong>not-for-profit seniors day program in Markham, Ontario</strong>, for adults 55 and older and the people who care for them. Founded by Charmaine and incorporated in 2018, it offers exercise, chair yoga, games, breakfasts, workshops and outings, with a warm Caribbean welcome."
+   "answer": "Island Breeze Seniors Day Program is a <strong>not-for-profit seniors day program in Markham, Ontario</strong>, for adults 55 and older and the people who care for them. Founded by Charmaine and incorporated in 2018, it offers exercise, chair yoga, games, workshops and outings, with a warm Caribbean welcome."
   },
   {
    "id": "mission",
@@ -1147,9 +1163,13 @@
     "buffet",
     "diet",
     "allergy",
-    "allergies"
+    "allergies",
+    "breakfast",
+    "brunch",
+    "pancake",
+    "refreshments"
    ],
-   "answer": "Food is part of many gatherings. In December there&rsquo;s a <strong>Seniors Circle Potluck</strong> (Wednesday, December 9) and a <strong>Seniors Christmas Lunch</strong> at Mandarin Restaurant (Wednesday, December 16; each person pays for their own meal, $22.39 plus tax), and members have enjoyed community lunches, buffets and a tea party. For food on other days, or allergies, call Charmaine at <a href=\"tel:+14163197763\">416-319-7763</a>."
+   "answer": "Food is part of many gatherings. There&rsquo;s a <strong>free smoothie</strong> at <strong>Seniors Feud</strong> on Wednesday, January 13, 11:00 a.m. to 1:00 p.m., and members have enjoyed community lunches, buffets and a tea party. For food on other days, or allergies, call Charmaine at <a href=\"tel:+14163197763\">416-319-7763</a>."
   },
   {
    "id": "cancel",
@@ -1215,33 +1235,35 @@
    ]
   },
   {
-   "id": "pancake",
-   "q": "When is the pancake breakfast?",
+   "id": "benefits",
+   "q": "When is the benefits workshop?",
    "keywords": [
-    "pancake",
-    "pancakes",
-    "breakfast",
-    "pancake breakfast",
-    "brunch"
+    "benefits",
+    "entitlements",
+    "entitlement",
+    "benefits workshop",
+    "seniors workshop",
+    "oliver martin",
+    "pension"
    ],
    "answer": "",
-   "dynamic": "kind:pancake",
+   "dynamic": "kind:benefits",
    "show": [
     "calendar"
    ]
   },
   {
-   "id": "price-is-right",
-   "q": "When is the Price Is Right game?",
+   "id": "seniors-feud",
+   "q": "When is Seniors Feud?",
    "keywords": [
-    "price is right",
-    "price right",
+    "seniors feud",
+    "feud",
     "game show",
-    "guessing game",
-    "guess the price"
+    "smoothie",
+    "free smoothie"
    ],
    "answer": "",
-   "dynamic": "kind:price-is-right",
+   "dynamic": "kind:seniors-feud",
    "show": [
     "calendar"
    ]
@@ -1290,7 +1312,9 @@
     "dominoes",
     "board games",
     "fun",
-    "entertainment"
+    "entertainment",
+    "price is right",
+    "guessing game"
    ],
    "answer": "",
    "dynamic": "games",
@@ -1299,18 +1323,16 @@
    ]
   },
   {
-   "id": "remembrance",
-   "q": "Is there a program on Remembrance Day?",
+   "id": "new-year",
+   "q": "Is there a program on New Year's Day?",
    "keywords": [
-    "remembrance",
-    "remembrance day",
-    "november 11",
-    "poppy",
-    "veterans",
-    "lest we forget",
-    "11th"
+    "new year",
+    "new years",
+    "new years day",
+    "january 1",
+    "happy new year"
    ],
-   "answer": "<strong>Remembrance Day</strong> is November 11. Please check the calendar for that month, or call Charmaine at <a href=\"tel:+14163197763\">416-319-7763</a>.",
+   "answer": "Happy New Year! There&rsquo;s no program on <strong>New Year&rsquo;s Day</strong> (Friday, January 1). Programs start again with <strong>Exercise Class</strong> on Monday, January 4, 2:00 to 3:00 p.m., and the welcome back <strong>Bingo and Social</strong> is on Wednesday, January 6, 11:00 a.m. to 1:00 p.m.",
    "show": [
     "calendar"
    ]
@@ -1324,16 +1346,18 @@
     "christmas",
     "christmas dinner",
     "xmas",
-    "new year",
     "easter",
     "thanksgiving",
     "party",
     "parties",
     "celebration",
     "celebrate",
-    "black history month"
+    "black history month",
+    "statutory holiday",
+    "stat holiday",
+    "family day"
    ],
-   "answer": "Yes. Members have celebrated together at a holiday Christmas dinner (described as an annual event) and other special lunches and parties. The <strong>Seniors Christmas Lunch</strong> is Wednesday, December 16, 12:00 to 2:30 p.m., at Mandarin Restaurant, 88 Copper Creek Drive, Markham. Programs are closed December 17 to 31 and return Monday, January 4, 2027. There is no program on a Monday that falls on a statutory holiday. For holiday plans, call Charmaine at <a href=\"tel:+14163197763\">416-319-7763</a>."
+   "answer": "Yes. Members have celebrated together at a holiday Christmas dinner (described as an annual event) and other special lunches and parties. There is no program on a Monday that falls on a statutory holiday. For holiday plans, call Charmaine at <a href=\"tel:+14163197763\">416-319-7763</a>."
   },
   {
    "id": "activities",
@@ -1353,7 +1377,7 @@
     "interests",
     "hobbies"
    ],
-   "answer": "Every week there&rsquo;s <strong>Exercise Class</strong> (every Monday except statutory holidays) and <strong>Chair Yoga</strong> (Tuesdays), plus a special event most Wednesdays, such as games, Seniors Circle and the Christmas lunch. Members have also enjoyed crochet, dominoes, arts and crafts, pottery, drumming, poetry, dance, laughter yoga, a fashion show, a tea party and outings.",
+   "answer": "Every week there&rsquo;s <strong>Exercise Class</strong> (every Monday except statutory holidays) and <strong>Chair Yoga</strong> (Tuesdays), plus a special Wednesday event. In January those are Bingo and Social, Seniors Feud, Seniors Circle and a workshop on benefits and entitlements. Members have also enjoyed crochet, dominoes, arts and crafts, pottery, drumming, poetry, dance, laughter yoga, a fashion show, a tea party and outings.",
    "show": [
     "calendar"
    ]
@@ -1371,7 +1395,7 @@
     "needlework",
     "quilting"
    ],
-   "answer": "A relaxed crochet class led by a volunteer instructor was shared as a weekly class in 2024 and 2025. It isn&rsquo;t on the December calendar, so call Charmaine at <a href=\"tel:+14163197763\">416-319-7763</a> to ask if it&rsquo;s running now."
+   "answer": "A relaxed crochet class led by a volunteer instructor was shared as a weekly class in 2024 and 2025. It isn&rsquo;t on this month&rsquo;s calendar, so call Charmaine at <a href=\"tel:+14163197763\">416-319-7763</a> to ask if it&rsquo;s running now."
   },
   {
    "id": "dominoes",
@@ -1383,7 +1407,7 @@
     "card night",
     "cards night"
    ],
-   "answer": "Game night with dominoes, friendly competition and plenty of conversation was shared in 2025. This month the games are a <strong>Price Is Right Game</strong> (Nov 11) and <strong>Bingo</strong> (Nov 25). Ask Charmaine at <a href=\"tel:+14163197763\">416-319-7763</a> about dominoes.",
+   "answer": "Game night with dominoes, friendly competition and plenty of conversation was shared in 2025. In January the games are <strong>Bingo and Social</strong> (Jan 6) and <strong>Seniors Feud</strong> (Jan 13). Ask Charmaine at <a href=\"tel:+14163197763\">416-319-7763</a> about dominoes.",
    "show": [
     "calendar"
    ]

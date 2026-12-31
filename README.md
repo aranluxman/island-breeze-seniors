@@ -4,7 +4,7 @@ Hand-written static site for Island Breeze Seniors Day Program (Markham, ON). Pl
 
 ```
 content/site-content.json   editable content (monthly calendar, milestones, FAQ, partners)
-scripts/                    render-content.mjs, optimize-images.mjs (dev tools, no deps)
+scripts/                    render-content.mjs, optimize-images.mjs (dev tools, no deps), make-calendar-pdf.mjs (dev tool, needs Playwright)
 docs/content-checklist.md   sources + open questions (not published)
 public/
   index.html        the whole site (single page)
@@ -12,7 +12,7 @@ public/
   main.js           menu, scroll reveal, scroll-spy, lazy map, contact form, Join Now panel, calendar (today, next program, print, add to calendar), (retired) scripted Help assistant
   data/faq.json     knowledge for the retired scripted Help assistant (unused)
   data/calendar.json generated from the content file: the calendar data the page and the chat assistant read
-  calendar/         the original monthly calendar flyers (PDF), offered as downloads
+  calendar/         the monthly calendar as a one-page printable PDF (made by scripts/make-calendar-pdf.mjs)
   thanks.html       no-JS form landing page
   404.html          real 404 (stops Pages serving the home page for missing URLs)
   robots.txt, sitemap.xml, _headers
@@ -37,13 +37,13 @@ CLI alternative: `npx wrangler pages deploy public --project-name island-breeze-
 
 ## Each month: the program calendar
 
-1. Put the new flyer in `public/calendar/` (for example `january-2027.pdf`).
-2. In `content/site-content.json`, under `calendar.months`, replace the month (or add one): `id` (`2027-01`), `title`, `pdf`, and one line per program day under `events`: `date`, `kind`, `start` and `end` in 24-hour time. Add `"venue": "milliken"` (or a new venue under `calendar.venues`) only when an event isn't in the Amenity Room. Days without a line show as "No program".
-3. New kind of event? Add it under `calendar.kinds` with a name, an icon id (`a-...` in the sprite in `index.html`), an accent (`palm`, `ocean`, `sunset`, `pink`) and a one-line description.
-4. A poster as well? Save it as `public/img/<base>-800.{webp,jpg}` and `<base>-<width>.{webp,jpg}` and set `flyer` (base, w, h, alt). Holiday closure? Set `closed` (from, to, label, returns). The Monday rule (no program on statutory holidays) is `calendar.mondayRule`.
-5. Run `node scripts/render-content.mjs`.
+1. In `content/site-content.json`, under `calendar.months`, replace the old month with the new one (copy its shape): `id` (`2027-02`), `title`, `pdf` (`calendar/february-2027.pdf`), and one line per program day under `events`: `date`, `kind`, `start` and `end` in 24-hour time. Optional: `"note"` for a short extra line ("Free smoothie", "Presented by ..."), `"noteIcon"` for a small picture beside it, and `"venue": "milliken"` (or a new venue under `calendar.venues`) when an event isn't in the Amenity Room. Days without a line show as "No program". Holidays go under `observances`.
+2. New kind of event? Add it under `calendar.kinds` with a name, an icon id (the colour `p-...` pictures in the sprite in `index.html`), an accent (`palm`, `ocean`, `sunset`, `pink`, `grape`, `teal`) and a one-line description. Put anything important from the `note` in the description too (free food, presenter): the chat assistant reads the description, not the note.
+3. Run `node scripts/render-content.mjs`.
+4. Run `node scripts/make-calendar-pdf.mjs` to make the PDF download. It's the same page the **Print** button prints. Check that it's one page, and delete last month's PDF.
+5. Optional: a poster under the calendar (`flyer`: base, w, h, alt; files `public/img/<base>-800.{webp,jpg}` and `<base>-<width>.{webp,jpg}`) or a holiday closure (`closed`: from, to, label, returns). The Monday rule (no program on statutory holidays) is `calendar.mondayRule`. Run the render script again after either.
 
-That rebuilds the month grid and phone list, the "Every Monday…" cards, the hero's "Times", the "When are the programs?" FAQ answer, the Event structured data for Google, and `public/data/calendar.json`, which the chat assistant reads live to answer questions like "what's on Tuesday?". The page shows the first month that hasn't ended yet. On the live page, `main.js` marks today and past days (Toronto time), shows the next program with **Add to my calendar** (.ics) and **Directions**, folds away past weeks on phones, and prints just the calendar on one landscape page.
+That rebuilds the month grid and phone list, the "Every Monday…" cards, the special event cards, the hero's "Times", the "When are the programs?" FAQ answer, the Event structured data for Google, and `public/data/calendar.json`, which the chat assistant reads live to answer questions like "what's on Tuesday?". The page shows the first month that hasn't ended yet. On the live page, `main.js` marks today and past days (Toronto time), shows the next program with **Add to my calendar** (.ics) and **Directions**, folds away past weeks on phones, and prints just the calendar on one landscape page.
 
 ## Updating content (milestones, FAQ, partners)
 
