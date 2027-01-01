@@ -102,12 +102,15 @@ node scripts/render-content.mjs
 ```
 
 Photos are listed under `photos` in the content file (file base, alt text, caption, proportions, optional crop position). Then:
-- `gallery` sets the order of the home-page carousel.
+- `galleryGroups` sets the sections, photos and order on the Gallery page (`public/gallery.html`). To add a photo, put its key in a group; to add a section, add a group with an `id`, `title` and `photos`.
+- `galleryPreview` sets the photos on the home page, above the "See all photos" button. Three fit best.
 - `photoSlots` sets where photos appear elsewhere: hero arch, activity groups (by group id), joining, about, story and the call band.
 
 A photo appears only once its files exist, so there are never empty placeholders. The current photos were supplied by the owner in October 2026, with consent confirmed, and lightly colour-corrected and sharpened before optimizing.
 
-The carousel is a native scroll-snap strip: it swipes on touch, scrolls with the keyboard, and works without JavaScript. `main.js` adds previous/next buttons and the "3 of 9" counter. It never auto-advances.
+Five more were added in January 2027 (Christmas lunch, birthday, bowling, dental talk), with consent confirmed. Text stickers were cropped off and the words moved into captions. Captions don't name members.
+
+On the Gallery page, photos are shown whole, never cropped (`w` and `h` must match the file's shape). Tapping one opens a full-screen viewer with Previous, Next and Close; arrow keys, Escape and swiping work too. Without JavaScript, each photo links to its full-size file.
 
 ## Logo
 
