@@ -88,94 +88,51 @@
     sections.forEach(function (sec) { spyIO.observe(sec); });
   }
 
-  /* ---------- Photo carousel: swipe or scroll natively; buttons step one photo at a time ---------- */
-  var track = document.querySelector('.gallery-track');
-  var controls = document.querySelector('.gallery-controls');
-  if (track && controls) {
-    var slides = track.querySelectorAll('.slide');
-    var prev = controls.querySelector('[data-dir="-1"]');
-    var next = controls.querySelector('[data-dir="1"]');
-    var count = controls.querySelector('.g-count');
-    var edge = function () { return parseFloat(getComputedStyle(track).paddingLeft) || 0; };
-    var current = function () {
-      var x = track.scrollLeft, best = 0;
-      each(slides, function (s, i) { if (Math.abs(s.offsetLeft - edge() - x) < Math.abs(slides[best].offsetLeft - edge() - x)) best = i; });
-      return best;
+  /* ---------- Photo viewer (gallery page): without JS, each photo links to its full-size file ---------- */
+  var viewer = document.querySelector('.viewer');
+  var shots = document.querySelectorAll('.tile-link');
+  if (viewer && viewer.showModal && shots.length) {
+    var vImg = viewer.querySelector('img');
+    var at = 0;
+    var show = function (i) {
+      at = (i + shots.length) % shots.length;
+      var thumb = shots[at].querySelector('img');
+      vImg.removeAttribute('src'); // never show the last photo under the next caption
+      vImg.alt = thumb.alt;
+      vImg.src = shots[at].href;
+      viewer.querySelector('.viewer-caption').textContent = shots[at].parentNode.querySelector('figcaption').textContent;
+      viewer.querySelector('.viewer-count').textContent = 'Photo ' + (at + 1) + ' of ' + shots.length;
     };
-    var dotsWrap = document.querySelector('.g-dots');
-    var dots = [];
-    var sync = function () {
-      var atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
-      var i = atEnd ? slides.length - 1 : current();
-      count.textContent = (i + 1) + ' of ' + slides.length;
-      prev.disabled = track.scrollLeft <= 4;
-      next.disabled = atEnd;
-      dots.forEach(function (d, j) { if (j === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
-    };
-    var go = function (dir) {
-      var i = Math.max(0, Math.min(slides.length - 1, current() + dir));
-      track.scrollTo({ left: slides[i].offsetLeft - edge(), behavior: reduce ? 'auto' : 'smooth' });
-    };
-    // Dots: one 48px target per photo (shown on wider screens; phones use the "3 of 9" count)
-    if (dotsWrap) {
-      each(slides, function (sl, i) {
-        var d = document.createElement('button');
-        d.type = 'button'; d.className = 'g-dot';
-        d.setAttribute('aria-label', 'Photo ' + (i + 1) + ' of ' + slides.length);
-        d.addEventListener('click', function () { track.scrollTo({ left: sl.offsetLeft - edge(), behavior: reduce ? 'auto' : 'smooth' }); });
-        dotsWrap.appendChild(d); dots.push(d);
+    each(shots, function (a, i) {
+      a.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return; // let people open it in a new tab
+        e.preventDefault();
+        show(i);
+        viewer.showModal();
+        doc.classList.add('has-modal');
       });
-      dotsWrap.hidden = false;
-    }
-    prev.addEventListener('click', function () { go(-1); });
-    next.addEventListener('click', function () { go(1); });
-    var pending = false;
-    track.addEventListener('scroll', function () {
-      if (pending) return;
-      pending = true;
-      requestAnimationFrame(function () { sync(); pending = false; });
+    });
+    each(viewer.querySelectorAll('[data-dir]'), function (b) {
+      b.addEventListener('click', function () { show(at + Number(b.getAttribute('data-dir'))); });
+    });
+    viewer.querySelector('.viewer-close').addEventListener('click', function () { viewer.close(); });
+    viewer.addEventListener('click', function (e) { if (e.target === viewer || e.target.classList.contains('viewer-stage')) viewer.close(); });
+    viewer.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') show(at - 1);
+      else if (e.key === 'ArrowRight') show(at + 1);
+    });
+    var startX = null, startY = 0;
+    viewer.addEventListener('touchstart', function (e) { startX = e.touches.length === 1 ? e.touches[0].clientX : null; startY = e.touches[0].clientY; }, { passive: true });
+    viewer.addEventListener('touchend', function (e) {
+      if (startX === null) return;
+      var dx = e.changedTouches[0].clientX - startX, dy = e.changedTouches[0].clientY - startY;
+      startX = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) show(at + (dx < 0 ? 1 : -1));
     }, { passive: true });
-    window.addEventListener('resize', sync);
-
-    // Mouse drag (touch and trackpads already scroll natively): 1:1 tracking from the grab
-    // point, then a momentum projection picks the photo the throw is heading for.
-    var drag = null, moved = false;
-    var project = function (v) { return (v / 1000) * 0.998 / (1 - 0.998); }; // px/s -> px
-    track.classList.add('can-drag');
-    track.addEventListener('pointerdown', function (e) {
-      if (e.pointerType !== 'mouse' || e.button !== 0) return;
-      drag = { x: e.clientX, left: track.scrollLeft, hist: [{ x: e.clientX, t: e.timeStamp }] };
-      moved = false;
+    viewer.addEventListener('close', function () {
+      doc.classList.remove('has-modal');
+      shots[at].focus(); // land on the photo they were last looking at
     });
-    track.addEventListener('pointermove', function (e) {
-      if (!drag) return;
-      var dx = e.clientX - drag.x;
-      if (!moved && Math.abs(dx) < 10) return; // small threshold before committing to a drag
-      if (!moved) { moved = true; track.setPointerCapture(e.pointerId); track.classList.add('dragging'); }
-      track.scrollLeft = drag.left - dx;
-      drag.hist.push({ x: e.clientX, t: e.timeStamp });
-      if (drag.hist.length > 5) drag.hist.shift();
-    });
-    var release = function () {
-      if (!drag) return;
-      var h = drag.hist, a = h[0], b = h[h.length - 1];
-      var v = b.t > a.t ? -(b.x - a.x) / (b.t - a.t) * 1000 : 0; // scroll velocity, px/s
-      drag = null;
-      if (!moved) return;
-      var aim = track.scrollLeft + project(v), best = 0;
-      each(slides, function (sl, i) { if (Math.abs(sl.offsetLeft - edge() - aim) < Math.abs(slides[best].offsetLeft - edge() - aim)) best = i; });
-      var from = track.scrollLeft;
-      track.classList.remove('dragging');
-      track.scrollLeft = from; // re-enabling snap must not jump; start the glide from where it is
-      track.scrollTo({ left: slides[best].offsetLeft - edge(), behavior: reduce ? 'auto' : 'smooth' });
-    };
-    track.addEventListener('pointerup', release);
-    track.addEventListener('pointercancel', release);
-    // A drag shouldn't count as a click on anything inside the track.
-    track.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
-
-    controls.hidden = false;
-    sync();
   }
 
   /* ---------- Map loads only when it's about to scroll into view ---------- */

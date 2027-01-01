@@ -275,7 +275,7 @@
     }
   ],
   "photos": {
-    "_note": "Consented photos of Island Breeze Seniors members, supplied by the owner (October 2026). Files: public/img/<base>-{800,1280}.{webp,jpg}, made with scripts/optimize-images.mjs. A photo appears only once its files exist. 'w'/'h' are the image's proportions; 'pos' is an optional CSS object-position for cropped slots. 'group-wide' is a 16:9 crop of the group photo, made at full resolution from photo-group-1280.",
+    "_note": "Consented photos of Island Breeze Seniors members, supplied by the owner (October 2026 and January 2027). Files: public/img/<base>-{800,1280}.{webp,jpg}, made with scripts/optimize-images.mjs. A photo appears only once its files exist. 'w'/'h' are the image's proportions; 'pos' is an optional CSS object-position for cropped slots. 'group-wide' is a 16:9 crop of the group photo, made at full resolution from photo-group-1280.",
     "group": {
       "base": "photo-group",
       "w": 800,
@@ -350,21 +350,85 @@
       "h": 800,
       "alt": "Members serving themselves from a buffet of homemade dishes.",
       "caption": "Lunch is served"
+    },
+    "christmas-group": {
+      "base": "photo-christmas-group",
+      "w": 1280,
+      "h": 853,
+      "alt": "About two dozen Island Breeze Seniors members, many in red sweaters and some in reindeer antlers, smiling together for a group photo at a restaurant with Christmas decorations.",
+      "caption": "Seniors Christmas Lunch, December 2026"
+    },
+    "christmas-lunch": {
+      "base": "photo-christmas-lunch",
+      "w": 1280,
+      "h": 853,
+      "alt": "Members in red and festive antlers eating at long tables with blue tablecloths, under red hanging decorations, while a small group stands and reads from song sheets.",
+      "caption": "Food and singing at the Christmas Lunch, December 2026"
+    },
+    "birthday": {
+      "base": "photo-birthday",
+      "w": 1280,
+      "h": 910,
+      "alt": "A woman in a cream lace dress and navy hat stands beside a man speaking into a microphone and a friend in a yellow sweater, with flowers and a birthday banner behind them.",
+      "caption": "A birthday blessing"
+    },
+    "bowling": {
+      "base": "photo-bowling",
+      "w": 1280,
+      "h": 670,
+      "pos": "8% 50%",
+      "alt": "Members at a bowling alley, one smiling at the camera while others watch and take their turn at the lanes.",
+      "caption": "A day out bowling"
+    },
+    "dental-talk": {
+      "base": "photo-dental-talk",
+      "w": 1280,
+      "h": 869,
+      "alt": "Two presenters stand in front of a projector screen while a member raises a hand to ask a question.",
+      "caption": "Ontario Seniors Dental Care Program talk by York Region"
     }
   },
-  "gallery": [
-    "group",
-    "celebration",
-    "friends",
-    "wave",
-    "tea-party",
-    "bingo",
-    "friends-three",
-    "lunch",
-    "buffet"
+  "galleryPreview": [
+    "christmas-group",
+    "bowling",
+    "bingo"
+  ],
+  "galleryGroups": [
+    {
+      "id": "celebrations",
+      "title": "Celebrations",
+      "photos": [
+        "christmas-group",
+        "christmas-lunch",
+        "birthday",
+        "celebration",
+        "tea-party"
+      ]
+    },
+    {
+      "id": "activities",
+      "title": "Games, outings and learning",
+      "photos": [
+        "bowling",
+        "dental-talk",
+        "bingo"
+      ]
+    },
+    {
+      "id": "friends",
+      "title": "Good food and good friends",
+      "photos": [
+        "group",
+        "buffet",
+        "wave",
+        "lunch",
+        "friends",
+        "friends-three"
+      ]
+    }
   ],
   "photoSlots": {
-    "_note": "Where photos appear outside the carousel. Activity keys match activityGroups ids.",
+    "_note": "Where photos appear outside the gallery. Activity keys match activityGroups ids.",
     "hero": "group",
     "creative": null,
     "social": "bingo",

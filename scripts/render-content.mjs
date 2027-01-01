@@ -89,6 +89,20 @@ const pic = (key, sizes, lazy = true) => {
                 <img src="img/${a.base}-800.jpg" srcset="${set('jpg')}" sizes="${sizes}" alt="${esc(a.alt)}" width="${a.w}" height="${a.h}"${lazy ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async"${pos}>
               </picture>`;
 };
+// Gallery tile. --ar (width / height) lets the CSS fill each row without cropping anyone out.
+// On the gallery page a tile links to the full-size file; main.js opens it in a viewer instead.
+const tile = (key, link = true) => {
+  const sizes = '(max-width: 640px) 92vw, (max-width: 1000px) 60vw, 580px';
+  const p = pic(key, sizes);
+  if (!p) { console.warn(`Gallery photo "${key}" skipped: not in "photos", or its files are missing`); return ''; }
+  const a = content.photos[key];
+  const full = [1280, 800].map((w) => `img/${a.base}-${w}.webp`).find((f) => existsSync(join(root, 'public', f)));
+  return `
+          <figure class="tile" style="--ar: ${(a.w / a.h).toFixed(3)}">
+            ${link ? `<a class="tile-link" href="${full}">` : ''}${p}${link ? '</a>' : ''}
+            <figcaption>${esc(a.caption)}</figcaption>
+          </figure>`;
+};
 const photo = (key, cls, sizes) => {
   const p = pic(key, sizes);
   return p ? `
@@ -275,12 +289,7 @@ ${month.closed ? `              <p class="cal-closed">${icon('a-calendar', 'ico'
           ${pic(photoKey('hero'), '(max-width: 900px) 62vw, 300px', false)}
           `,
 
-  gallery: () => content.gallery.filter((k) => pic(k, '')).map((k, i, all) => `
-          <div class="slide" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${all.length}">
-            <figure>
-              ${pic(k, '(max-width: 700px) 86vw, 640px', i > 1)}
-            </figure>
-          </div>`).join('') + '\n        ',
+  'gallery-preview': () => content.galleryPreview.map((k) => tile(k, false)).join('') + '\n        ',
 
   'join-photo': () => photo(photoKey('join'), 'photo photo-join reveal', '(max-width: 900px) 92vw, 480px') + '\n          ',
 
@@ -330,14 +339,24 @@ ${month.closed ? `              <p class="cal-closed">${icon('a-calendar', 'ico'
 };
 
 let count = 0;
-for (const [name, render] of Object.entries(blocks)) {
+const fillBlock = (page, name, render) => {
   const re = new RegExp(`(<!-- @content:${name} -->)[\\s\\S]*?(<!-- /@content:${name} -->)`);
-  if (!re.test(html)) { console.error(`Marker for "${name}" not found in index.html`); process.exit(1); }
+  if (!re.test(page)) { console.error(`Marker for "${name}" not found`); process.exit(1); }
   const body = render(); // function replacement: content like "$18,750" must not be read as a $1 pattern
-  html = html.replace(re, (_, open, close) => open + body + close);
   count++;
-}
+  return page.replace(re, (_, open, close) => open + body + close);
+};
+for (const [name, render] of Object.entries(blocks)) html = fillBlock(html, name, render);
 writeFileSync(htmlPath, html);
+
+// The separate Gallery page: one section per group
+const galleryPath = join(root, 'public/gallery.html');
+writeFileSync(galleryPath, fillBlock(readFileSync(galleryPath, 'utf8'), 'gallery-groups', () => content.galleryGroups.map((g) => `
+        <section class="tile-group" aria-labelledby="g-${g.id}">
+          <h2 id="g-${g.id}">${esc(g.title)}</h2>
+          <div class="tiles">${g.photos.map((k) => tile(k)).join('')}
+          </div>
+        </section>`).join('') + '\n        '));
 
 // Data for main.js (next-up card, today highlight) and the Help assistant's schedule answers.
 const extraMonths = [...new Set((cal.extraEvents || []).map((e) => e.date.slice(0, 7)))].map((id) => {
@@ -354,4 +373,4 @@ const calData = {
     events: mo.events.map((e) => ({ ...e, time: timeRange(e.start, e.end), when: longDate(e.date) })) })),
 };
 writeFileSync(join(root, 'public/data/calendar.json'), JSON.stringify(calData, null, 2) + '\n');
-console.log(`Rendered ${count} content blocks into public/index.html; wrote public/data/calendar.json`);
+console.log(`Rendered ${count} content blocks into public/index.html and public/gallery.html; wrote public/data/calendar.json`);

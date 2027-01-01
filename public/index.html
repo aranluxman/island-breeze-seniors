@@ -641,6 +641,7 @@
         <a href="#about">About</a>
         <a href="#join">Joining</a>
         <a href="#visit">Visit &amp; contact</a>
+        <a href="gallery">Gallery</a>
         <a href="donate">Donate</a>
       </nav>
       <a class="btn btn-primary join-btn" href="#contact" data-opens="join-panel">Join Now</a>
@@ -933,97 +934,39 @@
       </div>
     </section>
 
-    <!-- PHOTO CAROUSEL -->
+    <!-- PHOTO PREVIEW: a few photos; the rest are on gallery.html -->
     <section class="gallery-section" aria-labelledby="gallery-title">
-      <div class="wrap gallery-head">
-        <div>
+      <div class="wrap">
+        <div class="gallery-head">
           <h2 id="gallery-title">Moments from our community</h2>
+          <a class="btn btn-lg btn-light" href="gallery">See all photos <svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
-        <div class="gallery-controls" hidden>
-          <button class="g-btn" type="button" data-dir="-1"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg><span class="visually-hidden">Previous photo</span></button>
-          <p class="g-count" aria-live="polite"></p>
-          <button class="g-btn" type="button" data-dir="1"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg><span class="visually-hidden">Next photo</span></button>
-        </div>
-      </div>
-      <div class="gallery" role="region" aria-roledescription="carousel" aria-label="Community photos">
-        <div class="gallery-track" role="group" tabindex="0" aria-label="Photos, scroll sideways for more">
-<!-- @content:gallery -->
-          <div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 9">
-            <figure>
-              <picture>
-                <source type="image/webp" srcset="img/photo-group-800.webp 800w, img/photo-group-1280.webp 1280w" sizes="(max-width: 700px) 86vw, 640px">
-                <img src="img/photo-group-800.jpg" srcset="img/photo-group-800.jpg 800w, img/photo-group-1280.jpg 1280w" sizes="(max-width: 700px) 86vw, 640px" alt="About thirty Island Breeze Seniors members and volunteers, many in matching white T-shirts, posing together for a group photo in a bright community room." width="800" height="1066" fetchpriority="high" decoding="async" style="object-position: 50% 60%">
+        <div class="tiles tiles-preview">
+<!-- @content:gallery-preview -->
+          <figure class="tile" style="--ar: 1.501">
+            <picture>
+                <source type="image/webp" srcset="img/photo-christmas-group-800.webp 800w, img/photo-christmas-group-1280.webp 1280w" sizes="(max-width: 640px) 92vw, (max-width: 1000px) 60vw, 580px">
+                <img src="img/photo-christmas-group-800.jpg" srcset="img/photo-christmas-group-800.jpg 800w, img/photo-christmas-group-1280.jpg 1280w" sizes="(max-width: 640px) 92vw, (max-width: 1000px) 60vw, 580px" alt="About two dozen Island Breeze Seniors members, many in red sweaters and some in reindeer antlers, smiling together for a group photo at a restaurant with Christmas decorations." width="1280" height="853" loading="lazy" decoding="async">
               </picture>
-            </figure>
-          </div>
-          <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 9">
-            <figure>
-              <picture>
-                <source type="image/webp" srcset="img/photo-celebration-800.webp 800w, img/photo-celebration-1280.webp 1280w" sizes="(max-width: 700px) 86vw, 640px">
-                <img src="img/photo-celebration-800.jpg" srcset="img/photo-celebration-800.jpg 800w, img/photo-celebration-1280.jpg 1280w" sizes="(max-width: 700px) 86vw, 640px" alt="A large group of members in colourful clothing standing together in front of a decorated wall with an “Honoring” banner." width="800" height="800" fetchpriority="high" decoding="async">
+            <figcaption>Seniors Christmas Lunch, December 2026</figcaption>
+          </figure>
+          <figure class="tile" style="--ar: 1.910">
+            <picture>
+                <source type="image/webp" srcset="img/photo-bowling-800.webp 800w, img/photo-bowling-1280.webp 1280w" sizes="(max-width: 640px) 92vw, (max-width: 1000px) 60vw, 580px">
+                <img src="img/photo-bowling-800.jpg" srcset="img/photo-bowling-800.jpg 800w, img/photo-bowling-1280.jpg 1280w" sizes="(max-width: 640px) 92vw, (max-width: 1000px) 60vw, 580px" alt="Members at a bowling alley, one smiling at the camera while others watch and take their turn at the lanes." width="1280" height="670" loading="lazy" decoding="async" style="object-position: 8% 50%">
               </picture>
-            </figure>
-          </div>
-          <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 9">
-            <figure>
-              <picture>
-                <source type="image/webp" srcset="img/photo-friends-800.webp 800w" sizes="(max-width: 700px) 86vw, 640px">
-                <img src="img/photo-friends-800.jpg" srcset="img/photo-friends-800.jpg 800w" sizes="(max-width: 700px) 86vw, 640px" alt="Two smiling friends with their arms around each other at a community lunch." width="800" height="500" loading="lazy" decoding="async">
+            <figcaption>A day out bowling</figcaption>
+          </figure>
+          <figure class="tile" style="--ar: 0.750">
+            <picture>
+                <source type="image/webp" srcset="img/photo-bingo-800.webp 800w, img/photo-bingo-1280.webp 1280w" sizes="(max-width: 640px) 92vw, (max-width: 1000px) 60vw, 580px">
+                <img src="img/photo-bingo-800.jpg" srcset="img/photo-bingo-800.jpg 800w, img/photo-bingo-1280.jpg 1280w" sizes="(max-width: 640px) 92vw, (max-width: 1000px) 60vw, 580px" alt="Members playing bingo with bright green cards at a long table." width="800" height="1066" loading="lazy" decoding="async" style="object-position: 50% 35%">
               </picture>
-            </figure>
-          </div>
-          <div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 9">
-            <figure>
-              <picture>
-                <source type="image/webp" srcset="img/photo-wave-800.webp 800w" sizes="(max-width: 700px) 86vw, 640px">
-                <img src="img/photo-wave-800.jpg" srcset="img/photo-wave-800.jpg 800w" sizes="(max-width: 700px) 86vw, 640px" alt="A smiling gentleman in a plaid shirt and black cap waving at the camera." width="800" height="591" loading="lazy" decoding="async" style="object-position: 62% 40%">
-              </picture>
-            </figure>
-          </div>
-          <div class="slide" role="group" aria-roledescription="slide" aria-label="5 of 9">
-            <figure>
-              <picture>
-                <source type="image/webp" srcset="img/photo-tea-party-800.webp 800w, img/photo-tea-party-1280.webp 1280w" sizes="(max-width: 700px) 86vw, 640px">
-                <img src="img/photo-tea-party-800.jpg" srcset="img/photo-tea-party-800.jpg 800w, img/photo-tea-party-1280.jpg 1280w" sizes="(max-width: 700px) 86vw, 640px" alt="Members in elegant hats seated along a long table set with teacups, tiered stands of treats and pink runners at a tea party." width="800" height="1067" loading="lazy" decoding="async" style="object-position: 50% 40%">
-              </picture>
-            </figure>
-          </div>
-          <div class="slide" role="group" aria-roledescription="slide" aria-label="6 of 9">
-            <figure>
-              <picture>
-                <source type="image/webp" srcset="img/photo-bingo-800.webp 800w, img/photo-bingo-1280.webp 1280w" sizes="(max-width: 700px) 86vw, 640px">
-                <img src="img/photo-bingo-800.jpg" srcset="img/photo-bingo-800.jpg 800w, img/photo-bingo-1280.jpg 1280w" sizes="(max-width: 700px) 86vw, 640px" alt="Members playing bingo with bright green cards at a long table." width="800" height="1066" loading="lazy" decoding="async" style="object-position: 50% 35%">
-              </picture>
-            </figure>
-          </div>
-          <div class="slide" role="group" aria-roledescription="slide" aria-label="7 of 9">
-            <figure>
-              <picture>
-                <source type="image/webp" srcset="img/photo-friends-three-800.webp 800w, img/photo-friends-three-1280.webp 1280w" sizes="(max-width: 700px) 86vw, 640px">
-                <img src="img/photo-friends-three-800.jpg" srcset="img/photo-friends-three-800.jpg 800w, img/photo-friends-three-1280.jpg 1280w" sizes="(max-width: 700px) 86vw, 640px" alt="Three smiling women sitting side by side at a table." width="1280" height="557" loading="lazy" decoding="async">
-              </picture>
-            </figure>
-          </div>
-          <div class="slide" role="group" aria-roledescription="slide" aria-label="8 of 9">
-            <figure>
-              <picture>
-                <source type="image/webp" srcset="img/photo-lunch-800.webp 800w, img/photo-lunch-1280.webp 1280w" sizes="(max-width: 700px) 86vw, 640px">
-                <img src="img/photo-lunch-800.jpg" srcset="img/photo-lunch-800.jpg 800w, img/photo-lunch-1280.jpg 1280w" sizes="(max-width: 700px) 86vw, 640px" alt="Members chatting around tables with sunflower tablecloths at a community lunch." width="800" height="800" loading="lazy" decoding="async" style="object-position: 50% 45%">
-              </picture>
-            </figure>
-          </div>
-          <div class="slide" role="group" aria-roledescription="slide" aria-label="9 of 9">
-            <figure>
-              <picture>
-                <source type="image/webp" srcset="img/photo-buffet-800.webp 800w, img/photo-buffet-1280.webp 1280w" sizes="(max-width: 700px) 86vw, 640px">
-                <img src="img/photo-buffet-800.jpg" srcset="img/photo-buffet-800.jpg 800w, img/photo-buffet-1280.jpg 1280w" sizes="(max-width: 700px) 86vw, 640px" alt="Members serving themselves from a buffet of homemade dishes." width="800" height="800" loading="lazy" decoding="async">
-              </picture>
-            </figure>
-          </div>
-        <!-- /@content:gallery -->
+            <figcaption>Bingo</figcaption>
+          </figure>
+        <!-- /@content:gallery-preview -->
         </div>
       </div>
-      <div class="wrap g-dots" hidden></div>
     </section>
 
 
@@ -1409,6 +1352,7 @@
         <a href="#join">How to join</a>
         <a href="#story">Our story</a>
         <a href="#partners">Partners</a>
+        <a href="gallery">Gallery</a>
         <a href="donate">Donate</a>
         <a href="#contact">Send a message</a>
       </nav>
